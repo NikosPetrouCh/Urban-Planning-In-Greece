@@ -1,8 +1,8 @@
-# 🎨 FindBombs - Graffiti Showcase Platform
+# UrbanPlanningInGreece - Buildings Showcase Platform
 
-Μια web εφαρμογή για την καταγραφή, προβολή και διαχείριση graffiti στην Ελλάδα. Οι χρήστες μπορούν να ανεβάζουν, να αναζητούν και να περιηγούνται σε graffiti από διάφορες ελληνικές πόλεις.
+Μια web εφαρμογή για την καταγραφή, προβολή και διαχείριση κτιρίων στην Ελλάδα. Οι χρήστες μπορούν να ανεβάζουν, να αναζητούν και να περιηγούνται σε κτίρια από διάφορες ελληνικές πόλεις.
 
-## 📋 Περιεχόμενα
+## Περιεχόμενα
 
 - [Τεχνολογίες](#τεχνολογίες)
 - [Features](#features)
@@ -15,7 +15,7 @@
 - [Project Structure](#project-structure)
 - [API Endpoints](#api-endpoints)
 
-## 🛠️ Τεχνολογίες
+## Τεχνολογίες
 
 - **Backend**: Java 21, Spring Boot 3.5.3
 - **Database**: MySQL 8.0 (production), H2 (development)
@@ -26,31 +26,31 @@
 - **Build Tool**: Gradle
 - **Fonts**: Google Fonts (Poppins, Bungee, Creepster, Frijole)
 
-## ✨ Features
+## Features
 
-- 📤 **File Upload**: Upload εικόνων graffiti με αποθήκευση στη βάση δεδομένων (BLOB)
-- 🗺️ **Interactive Map**: Χάρτης Ελλάδας με markers για κάθε πόλη
-- 🔍 **Search**: Full-text search σε graffiti pieces
-- 📸 **Gallery**: Paginated gallery με filters
-- 🏛️ **City Views**: Προβολή graffiti ανά πόλη
-- ⭐ **Rating System**: Rating και view count για κάθε piece
-- 🏷️ **Tags & Categories**: Κατηγοριοποίηση με tags, styles, artists
-- 🎨 **Dark Graffiti Theme**: Modern dark UI με graffiti-style typography
+- **File Upload**: Upload εικόνων κτιρίων με αποθήκευση στη βάση δεδομένων (BLOB)
+- **Interactive Map**: Χάρτης Ελλάδας με markers για κάθε πόλη
+- **Search**: Full-text search σε κτίρια
+- **Gallery**: Paginated gallery με filters
+- **City Views**: Προβολή κτιρίων ανά πόλη
+- **Rating System**: Rating και view count για κάθε κτίριο
+- **Building Styles**: Κατηγοριοποίηση με styles (Ancient, Neoclassical, Modern, Futuristic)
+- **Modern UI**: Clean και responsive design
 
-## 📦 Προαπαιτούμενα
+## Προαπαιτούμενα
 
 - Java 21 (Amazon Corretto recommended)
 - MySQL 8.0+ (ή H2 για development)
 - MySQL Workbench (optional, για database management)
 - Gradle 8.14.3+
 
-## 🚀 Εγκατάσταση
+## Εγκατάσταση
 
 ### 1. Clone το repository
 
 ```bash
 git clone <repository-url>
-cd FindBombs
+cd UrbanPlanningGreece
 ```
 
 ### 2. Database Setup
@@ -60,18 +60,18 @@ cd FindBombs
 1. Άνοιξε MySQL Workbench (port 3307)
 2. Δημιούργησε τη βάση:
 ```sql
-CREATE DATABASE IF NOT EXISTS findbombsdb;
+CREATE DATABASE IF NOT EXISTS urbanplanningingreecedb;
 ```
 
 3. Δώσε πρόσβαση στον user:
 ```sql
-GRANT ALL PRIVILEGES ON findbombsdb.* TO 'user8'@'%';
+GRANT ALL PRIVILEGES ON urbanplanningingreecedb.* TO 'user8'@'%';
 FLUSH PRIVILEGES;
 ```
 
-4. Δημιούργησε το `stored_files` table:
+4. Το Spring Boot θα δημιουργήσει αυτόματα τα tables. Αν θέλεις να δημιουργήσεις το `stored_files` table manually:
 ```sql
-USE findbombsdb;
+USE urbanplanningingreecedb;
 
 CREATE TABLE IF NOT EXISTS `stored_files` (
     `file_id` BIGINT NOT NULL AUTO_INCREMENT,
@@ -98,14 +98,14 @@ CREATE TABLE IF NOT EXISTS `stored_files` (
 Επεξεργάσου το `src/main/resources/application-dev.properties`:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3307/findbombsdb?useSSL=true&serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3307/urbanplanningingreecedb?useSSL=true&serverTimezone=UTC
 spring.datasource.username=user8
 spring.datasource.password=12345
 ```
 
 **Σημείωση**: Άλλαξε το username/password ανάλογα με τη δική σου setup.
 
-## ▶️ Εκτέλεση
+## Εκτέλεση
 
 ### Development Mode
 
@@ -121,33 +121,33 @@ spring.datasource.password=12345
 ./gradlew build
 ```
 
-Το JAR file θα βρίσκεται στο: `build/libs/findbombs.jar`
+Το JAR file θα βρίσκεται στο: `build/libs/urban-planning-greece.jar`
 
 ### Run JAR
 
 ```bash
-java -jar build/libs/findbombs.jar
+java -jar build/libs/urban-planning-greece.jar
 ```
 
-## 🗄️ Database Setup
+## Database Setup
 
 ### Tables
 
 Το Spring Boot δημιουργεί αυτόματα τα tables με `ddl-auto=update`:
 
 - `cities` - Πόλεις
-- `graffiti_pieces` - Graffiti pieces
+- `buildings` - Κτίρια
 - `stored_files` - Uploaded files (BLOB storage)
-- `artists` - Καλλιτέχνες
-- `graffiti_styles` - Στυλ graffiti
+- `artists` - Αρχιτέκτονες/Designers
+- `building_styles` - Στυλ κτιρίων (Ancient, Neoclassical, Modern, Futuristic)
 - `locations` - Τοποθεσίες
 - `tags` - Tags
-- `piece_tags` - Many-to-many relationship
+- `building_tags` - Many-to-many relationship
 
 ### Viewing Files in MySQL Workbench
 
 ```sql
-USE findbombsdb;
+USE urbanplanningingreecedb;
 
 -- Δες όλα τα uploaded files
 SELECT 
@@ -165,13 +165,13 @@ ORDER BY uploaded_at DESC;
 SELECT COUNT(*) as total_files FROM stored_files WHERE is_active = 1;
 ```
 
-## 📤 File Upload
+## File Upload
 
 ### Upload Process
 
 1. Ο χρήστης ανεβάζει εικόνα μέσω `/upload`
 2. Το file αποθηκεύεται στη βάση ως BLOB στο `stored_files` table
-3. Το file ID αποθηκεύεται στο `graffiti_pieces.image_url` ως `/api/files/{fileId}`
+3. Το file ID αποθηκεύεται στο `buildings.image_url` ως `/api/files/{fileId}`
 4. Το file είναι προσβάσιμο μέσω: `http://localhost:8080/api/files/{fileId}`
 
 ### File Storage
@@ -189,13 +189,13 @@ GET /api/files/{fileId}
 
 Παράδειγμα: `http://localhost:8080/api/files/1`
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-FindBombs/
+UrbanPlanningInGreece/
 ├── src/
 │   ├── main/
-│   │   ├── java/gr/aueb/cf/findbombs/
+│   │   ├── java/gr/aueb/cf/urbanplanningingreece/
 │   │   │   ├── config/          # Configuration classes
 │   │   │   ├── controller/      # REST & MVC Controllers
 │   │   │   ├── core/
@@ -213,13 +213,13 @@ FindBombs/
 └── README.md                    # This file
 ```
 
-## 🔌 API Endpoints
+## API Endpoints
 
 ### Public Endpoints
 
 - `GET /` - Αρχική σελίδα
 - `GET /gallery` - Gallery με pagination
-- `GET /city/{cityId}` - Graffiti ανά πόλη
+- `GET /city/{cityId}` - Κτίρια ανά πόλη
 - `GET /search?q={query}` - Αναζήτηση
 - `GET /upload` - Upload form
 - `POST /upload` - Upload file
@@ -228,29 +228,28 @@ FindBombs/
 - `GET /about` - About page
 - `GET /contact` - Contact page
 
-## 🎨 UI Features
+## UI Features
 
-- **Dark Theme**: Μαύρο background με graffiti-style colors
-- **Sharp Corners**: Angular design (4px, 8px, 12px border-radius)
-- **Graffiti Fonts**: Bungee, Creepster, Frijole για headings
-- **Icon-only Buttons**: Home, Gallery, Upload, Language buttons
-- **Interactive Map**: Leaflet.js με city markers
-- **Responsive Design**: Mobile-friendly
+- **Modern Design**: Clean και professional interface
+- **Interactive Map**: Leaflet.js με city markers και location pins
+- **Responsive Design**: Mobile-friendly layout
+- **Image Gallery**: Paginated gallery με building previews
+- **Search Functionality**: Full-text search across buildings
 
-## 🔧 Configuration Files
+## Configuration Files
 
 - `application.properties` - Main configuration
 - `application-dev.properties` - Development profile (MySQL/H2)
 - `build.gradle` - Dependencies & build config
 
-## 📝 Development Notes
+## Development Notes
 
 ### Database Connection
 
 - **Default Port**: 3307 (configurable)
 - **Username**: user8 (configurable)
 - **Password**: 12345 (configurable)
-- **Database**: findbombsdb
+- **Database**: urbanplanningingreecedb
 
 ### File Upload Limits
 
@@ -263,7 +262,7 @@ FindBombs/
 - SQL queries: Enabled (`show_sql=true`)
 - Hibernate logs: Enabled for debugging
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### Problem: "Table doesn't exist"
 **Solution**: 
@@ -285,23 +284,19 @@ FindBombs/
 - Ελέγξτε ότι το `stored_files` table υπάρχει
 - Ελέγξτε ότι `is_active = 1` στη βάση
 
-## 📚 Documentation
+## Documentation
 
 - `DATABASE_FILES_README.md` - Database file storage guide
 - `WORKBENCH_GUIDE.md` - MySQL Workbench integration
 - `TROUBLESHOOTING_UPLOAD.md` - Upload troubleshooting
 - `create_stored_files_table.sql` - SQL script για table creation
 
-## 👤 Author
+## Author
 
-FindBombs Project
+UrbanPlanningInGreece Project
 
-## 📄 License
+## License
 
 This project is for educational purposes.
-
----
-
-**Happy Graffiti Hunting! 🎨🪣**
 
 

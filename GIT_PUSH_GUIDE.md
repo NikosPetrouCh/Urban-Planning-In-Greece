@@ -40,7 +40,7 @@ git status
 git add .
 
 # Commit
-git commit -m "Initial commit: FindBombs graffiti showcase platform with database file storage"
+git commit -m "Initial commit: UrbanPlanningInGreece - Buildings in Greece Architecture platform with database file storage"
 
 # Push (αν έχεις remote)
 git push origin main

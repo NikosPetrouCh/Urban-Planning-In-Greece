@@ -20,13 +20,13 @@
 | `created_at` | DATETIME | Created timestamp (από AbstractEntity) |
 | `updated_at` | DATETIME | Updated timestamp (από AbstractEntity) |
 
-### Table: `graffiti_pieces`
+### Table: `buildings`
 Η `image_url` column τώρα περιέχει paths όπως `/api/files/{file_id}` που δείχνουν στο file ID στη βάση.
 
 ## Viewing Files in MySQL Workbench
 
 1. **Ανοίξτε το MySQL Workbench** και συνδεθείτε στη βάση δεδομένων
-2. **Επιλέξτε τη βάση** `findbombsdb` (ή όποια βάση χρησιμοποιείτε)
+2. **Επιλέξτε τη βάση** `urbanplanningingreecedb` (ή όποια βάση χρησιμοποιείτε)
 3. **Εκτελέστε query:**
    ```sql
    SELECT 
@@ -67,7 +67,7 @@ GET /api/files/{fileId}
 Στο `application-dev.properties`, uncomment τις MySQL lines:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/findbombsdb?useSSL=true&serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3307/urbanplanningingreecedb?useSSL=true&serverTimezone=UTC
 spring.datasource.username=root
 spring.datasource.password=your_password
 spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect

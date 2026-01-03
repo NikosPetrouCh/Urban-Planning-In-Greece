@@ -4,7 +4,7 @@ plugins {
 	id 'io.spring.dependency-management' version '1.1.7'
 }
 
-group = 'gr.aueb.cf'
+group = 'gr.aueb.cf.urbanplanningingreece'
 version = '0.0.1-SNAPSHOT'
 
 java {
@@ -52,4 +52,14 @@ dependencies {
 tasks.named('test', Test) {
 	useJUnitPlatform()
 }
+
+// Task to copy assets to static resources
+task copyAssets(type: Copy) {
+	from 'assets/images'
+	into 'src/main/resources/static/images'
+	include '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'
+}
+
+// Make processResources depend on copyAssets
+processResources.dependsOn copyAssets
 

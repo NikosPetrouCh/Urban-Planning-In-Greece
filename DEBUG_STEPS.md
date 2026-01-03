@@ -6,7 +6,7 @@
 
 **Αν δεις:**
 ```
-Started FindBombsApplication in X seconds
+Started UrbanPlanningInGreeceApplication in X seconds
 ```
 → ✅ Η εφαρμογή ξεκίνησε
 
@@ -20,7 +20,7 @@ Started FindBombsApplication in X seconds
 ### ✅ Good Signs:
 ```
 Hibernate: create table stored_files ...
-Hibernate: create table graffiti_pieces ...
+Hibernate: create table buildings ...
 ```
 
 ### ❌ Error Signs:
@@ -33,14 +33,14 @@ Hibernate: create table graffiti_pieces ...
 → Το password είναι λάθος
 **Solution:** Ελέγξτε το password στο Workbench
 
-**"Unknown database 'findbombsdb'"**
+**"Unknown database 'urbanplanningingreecedb'"**
 → Η βάση δεν υπάρχει
 **Solution:** 
 ```sql
-CREATE DATABASE findbombsdb;
+CREATE DATABASE urbanplanningingreecedb;
 ```
 
-**"Table 'findbombsdb.stored_files' doesn't exist"**
+**"Table 'urbanplanningingreecedb.stored_files' doesn't exist"**
 → Το table δεν έχει δημιουργηθεί
 **Solution:** Restart την εφαρμογή (το Spring Boot θα το δημιουργήσει)
 
@@ -57,8 +57,8 @@ CREATE DATABASE findbombsdb;
 
 Στο Workbench, εκτέλεσε:
 ```sql
-CREATE DATABASE IF NOT EXISTS findbombsdb;
-USE findbombsdb;
+CREATE DATABASE IF NOT EXISTS urbanplanningingreecedb;
+USE urbanplanningingreecedb;
 ```
 
 ## Βήμα 5: Test Connection
@@ -81,7 +81,7 @@ http://localhost:8080/api/files/test
 **Check:** Default MySQL port είναι 3306
 **If different:** Άλλαξε στο properties:
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:YOUR_PORT/findbombsdb...
+spring.datasource.url=jdbc:mysql://localhost:YOUR_PORT/urbanplanningingreecedb...
 ```
 
 ### Issue 3: Firewall Blocking
@@ -90,7 +90,7 @@ spring.datasource.url=jdbc:mysql://localhost:YOUR_PORT/findbombsdb...
 ### Issue 4: Connection Timeout
 **Solution:** Προσθήκη timeout στο URL:
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/findbombsdb?connectTimeout=5000&socketTimeout=5000
+spring.datasource.url=jdbc:mysql://localhost:3307/urbanplanningingreecedb?connectTimeout=5000&socketTimeout=5000
 ```
 
 
