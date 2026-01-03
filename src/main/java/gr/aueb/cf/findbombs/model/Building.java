@@ -18,12 +18,12 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "graffiti_pieces")
-public class GraffitiPiece extends AbstractEntity {
+@Table(name = "buildings")
+public class Building extends AbstractEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "piece_id")
+    @Column(name = "building_id")
     private Long id;
 
     @Column(name = "title", length = 200)
@@ -47,7 +47,7 @@ public class GraffitiPiece extends AbstractEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "style_id", nullable = false)
-    private GraffitiStyle style;
+    private BuildingStyle style;
 
     @Column(name = "image_url", length = 500)
     private String imageUrl;
@@ -55,8 +55,8 @@ public class GraffitiPiece extends AbstractEntity {
     @Column(name = "image_metadata", length = 2000)
     private String imageMetadata;
 
-    @Column(name = "graffiti_date")
-    private LocalDate graffitiDate;
+    @Column(name = "construction_date")
+    private LocalDate constructionDate;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -71,8 +71,8 @@ public class GraffitiPiece extends AbstractEntity {
 
     @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
-        name = "piece_tags",
-        joinColumns = @JoinColumn(name = "piece_id"),
+        name = "building_tags",
+        joinColumns = @JoinColumn(name = "building_id"),
         inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private Set<Tag> tags = new HashSet<>();

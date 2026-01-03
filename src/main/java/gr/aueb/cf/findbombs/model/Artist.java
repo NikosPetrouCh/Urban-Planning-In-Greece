@@ -39,16 +39,16 @@ public class Artist extends AbstractEntity {
     private Boolean isAnonymous = false;
 
     @OneToMany(mappedBy = "artist", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<GraffitiPiece> graffitiPieces = new HashSet<>();
+    private Set<Building> buildings = new HashSet<>();
 
-    public void addGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.add(piece);
-        piece.setArtist(this);
+    public void addBuilding(Building building) {
+        buildings.add(building);
+        building.setArtist(this);
     }
 
-    public void removeGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.remove(piece);
-        piece.setArtist(null);
+    public void removeBuilding(Building building) {
+        buildings.remove(building);
+        building.setArtist(null);
     }
 }
 

@@ -102,3 +102,4 @@ spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
 SET GLOBAL max_allowed_packet=16777216;  -- 16MB
 ```
 
+

@@ -1,10 +1,10 @@
 package gr.aueb.cf.findbombs.controller;
 
 import gr.aueb.cf.findbombs.core.exceptions.EntityNotFoundException;
-import gr.aueb.cf.findbombs.dto.GraffitiPieceReadOnlyDTO;
+import gr.aueb.cf.findbombs.dto.BuildingReadOnlyDTO;
 import gr.aueb.cf.findbombs.model.City;
 import gr.aueb.cf.findbombs.repository.CityRepository;
-import gr.aueb.cf.findbombs.service.IGraffitiPieceService;
+import gr.aueb.cf.findbombs.service.IBuildingService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -21,14 +21,14 @@ import java.util.List;
 @Slf4j
 public class HomeController {
 
-    private final IGraffitiPieceService graffitiPieceService;
+    private final IBuildingService buildingService;
     private final CityRepository cityRepository;
 
     @GetMapping("/")
     public String home(Model model) {
         try {
-            List<GraffitiPieceReadOnlyDTO> recentPieces = graffitiPieceService.getRecentGraffitiPieces(5);
-            model.addAttribute("recentPieces", recentPieces != null ? recentPieces : List.of());
+            List<BuildingReadOnlyDTO> recentBuildings = buildingService.getRecentBuildings(5);
+            model.addAttribute("recentBuildings", recentBuildings != null ? recentBuildings : List.of());
             
             // Safe cities retrieval
             List<City> cities = null;
@@ -43,21 +43,21 @@ public class HomeController {
             return "index";
         } catch (Exception e) {
             log.error("Error loading home page", e);
-            model.addAttribute("recentPieces", List.of());
+            model.addAttribute("recentBuildings", List.of());
             model.addAttribute("cities", List.of());
             return "index";
         }
     }
 
     @GetMapping("/city/{cityId}")
-    public String getCityGraffiti(@PathVariable Long cityId, Model model) {
+    public String getCityBuildings(@PathVariable Long cityId, Model model) {
         try {
             City city = cityRepository.findById(cityId)
                     .orElseThrow(() -> new EntityNotFoundException("City", "City not found"));
             
-            List<GraffitiPieceReadOnlyDTO> pieces = graffitiPieceService.getGraffitiPiecesByCity(cityId);
+            List<BuildingReadOnlyDTO> buildings = buildingService.getBuildingsByCity(cityId);
             model.addAttribute("city", city);
-            model.addAttribute("pieces", pieces);
+            model.addAttribute("buildings", buildings);
             return "city-gallery";
         } catch (EntityNotFoundException e) {
             log.error("City with id={} was not found.", cityId, e);
@@ -71,10 +71,10 @@ public class HomeController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             Model model) {
-        Page<GraffitiPieceReadOnlyDTO> piecesPage = graffitiPieceService.getPaginatedGraffitiPieces(page, size);
-        model.addAttribute("piecesPage", piecesPage);
+        Page<BuildingReadOnlyDTO> buildingsPage = buildingService.getPaginatedBuildings(page, size);
+        model.addAttribute("buildingsPage", buildingsPage);
         model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", piecesPage.getTotalPages());
+        model.addAttribute("totalPages", buildingsPage.getTotalPages());
         return "gallery";
     }
 
@@ -87,10 +87,10 @@ public class HomeController {
         if (q == null || q.trim().isEmpty()) {
             return "redirect:/gallery";
         }
-        Page<GraffitiPieceReadOnlyDTO> piecesPage = graffitiPieceService.searchGraffitiPieces(q, page, size);
-        model.addAttribute("piecesPage", piecesPage);
+        Page<BuildingReadOnlyDTO> buildingsPage = buildingService.searchBuildings(q, page, size);
+        model.addAttribute("buildingsPage", buildingsPage);
         model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", piecesPage.getTotalPages());
+        model.addAttribute("totalPages", buildingsPage.getTotalPages());
         model.addAttribute("searchQuery", q);
         return "search-results";
     }
@@ -105,5 +105,4 @@ public class HomeController {
         return "contact";
     }
 }
-
 

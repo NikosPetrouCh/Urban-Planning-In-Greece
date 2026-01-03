@@ -1,28 +1,28 @@
 package gr.aueb.cf.findbombs.mapper;
 
-import gr.aueb.cf.findbombs.dto.GraffitiPieceInsertDTO;
-import gr.aueb.cf.findbombs.dto.GraffitiPieceReadOnlyDTO;
-import gr.aueb.cf.findbombs.model.GraffitiPiece;
+import gr.aueb.cf.findbombs.dto.BuildingInsertDTO;
+import gr.aueb.cf.findbombs.dto.BuildingReadOnlyDTO;
+import gr.aueb.cf.findbombs.model.Building;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Mapper {
 
-    public GraffitiPieceReadOnlyDTO mapToGraffitiPieceReadOnlyDTO(GraffitiPiece piece) {
-        if (piece == null) return null;
+    public BuildingReadOnlyDTO mapToBuildingReadOnlyDTO(Building building) {
+        if (building == null) return null;
 
-        GraffitiPieceReadOnlyDTO dto = new GraffitiPieceReadOnlyDTO();
-        dto.setId(piece.getId());
-        dto.setCreatedAt(piece.getCreatedAt());
-        dto.setUpdatedAt(piece.getUpdatedAt());
-        dto.setTitle(piece.getTitle() != null ? piece.getTitle() : "Untitled");
-        dto.setDescription(piece.getDescription());
-        dto.setCityName(piece.getCity() != null ? piece.getCity().getName() : "Unknown");
-        dto.setLocationName(piece.getLocation() != null ? piece.getLocation().getName() : null);
-        dto.setArtistName(piece.getArtist() != null ? piece.getArtist().getName() : "Anonymous");
-        dto.setStyleName(piece.getStyle() != null ? piece.getStyle().getName() : "Unknown");
+        BuildingReadOnlyDTO dto = new BuildingReadOnlyDTO();
+        dto.setId(building.getId());
+        dto.setCreatedAt(building.getCreatedAt());
+        dto.setUpdatedAt(building.getUpdatedAt());
+        dto.setTitle(building.getTitle() != null ? building.getTitle() : "Untitled");
+        dto.setDescription(building.getDescription());
+        dto.setCityName(building.getCity() != null ? building.getCity().getName() : "Unknown");
+        dto.setLocationName(building.getLocation() != null ? building.getLocation().getName() : null);
+        dto.setArtistName(building.getArtist() != null ? building.getArtist().getName() : "Unknown");
+        dto.setStyleName(building.getStyle() != null ? building.getStyle().getName() : "Unknown");
         // If imageUrl already starts with /, use it as is. Otherwise, prepend /
-        String imageUrl = piece.getImageUrl();
+        String imageUrl = building.getImageUrl();
         if (imageUrl != null) {
             if (imageUrl.startsWith("/")) {
                 dto.setImageUrl(imageUrl);
@@ -32,27 +32,26 @@ public class Mapper {
         } else {
             dto.setImageUrl("/images/sample-photo.jpg");
         }
-        dto.setGraffitiDate(piece.getGraffitiDate());
-        dto.setRating(piece.getRating() != null ? piece.getRating() : java.math.BigDecimal.ZERO);
-        dto.setViewCount(piece.getViewCount() != null ? piece.getViewCount() : 0);
+        dto.setConstructionDate(building.getConstructionDate());
+        dto.setRating(building.getRating() != null ? building.getRating() : java.math.BigDecimal.ZERO);
+        dto.setViewCount(building.getViewCount() != null ? building.getViewCount() : 0);
         
         return dto;
     }
 
-    public GraffitiPiece mapToGraffitiPieceEntity(GraffitiPieceInsertDTO dto) {
+    public Building mapToBuildingEntity(BuildingInsertDTO dto) {
         if (dto == null) return null;
 
-        GraffitiPiece piece = new GraffitiPiece();
-        piece.setTitle(dto.getTitle());
-        piece.setDescription(dto.getDescription());
-        piece.setImageUrl(dto.getImageUrl());
-        piece.setGraffitiDate(dto.getGraffitiDate());
-        piece.setIsActive(true);
-        piece.setViewCount(0);
-        piece.setRating(java.math.BigDecimal.ZERO);
+        Building building = new Building();
+        building.setTitle(dto.getTitle());
+        building.setDescription(dto.getDescription());
+        building.setImageUrl(dto.getImageUrl());
+        building.setConstructionDate(dto.getConstructionDate());
+        building.setIsActive(true);
+        building.setViewCount(0);
+        building.setRating(java.math.BigDecimal.ZERO);
         
-        return piece;
+        return building;
     }
 }
-
 

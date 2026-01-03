@@ -1,24 +1,24 @@
 /* ==========================
-   Modern CSS Variables - Dark Graffiti Theme
+   Modern CSS Variables - Light Urban Planning Theme
 ========================== */
 :root {
-    --primary-color: #ff6b6b;
-    --secondary-color: #4ecdc4;
-    --accent-color: #ffe66d;
-    --dark-bg: #0a0a0a;
-    --darker-bg: #000000;
-    --light-bg: #1a1a1a;
-    --card-bg: #1e1e1e;
-    --text-primary: #ffffff;
-    --text-secondary: #b0b0b0;
-    --border-color: #333333;
-    --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 4px 8px 0 rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 8px 16px 0 rgba(0, 0, 0, 0.7);
-    --shadow-xl: 0 12px 24px 0 rgba(0, 0, 0, 0.8);
-    --gradient-primary: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
-    --gradient-secondary: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
-    --gradient-accent: linear-gradient(135deg, #ffe66d 0%, #ffd93d 100%);
+    --primary-color: #2563eb;
+    --secondary-color: #059669;
+    --accent-color: #f59e0b;
+    --dark-bg: #f8fafc;
+    --darker-bg: #ffffff;
+    --light-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --gradient-primary: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --gradient-secondary: linear-gradient(135deg, #059669 0%, #047857 100%);
+    --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     --border-radius-sharp: 4px;
     --border-radius-medium: 8px;
     --border-radius-large: 12px;
@@ -37,9 +37,9 @@ body {
     font-family: 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background: var(--darker-bg);
     background-image: 
-        radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 40% 20%, rgba(255, 230, 109, 0.05) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
     background-attachment: fixed;
     color: var(--text-primary);
     min-height: 100vh;
@@ -48,26 +48,26 @@ body {
     line-height: 1.6;
 }
 
-/* Graffiti-style font for headings and titles */
+/* Clean modern font for headings and titles */
 h1, h2, h3, .logo-text, .card-title, .upload-title {
-    font-family: 'Bungee', 'Creepster', 'Frijole', 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Roboto', sans-serif;
     font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 0.5px;
+    text-transform: none;
+    text-shadow: none;
 }
 
 /* ==========================
    Header Styles
 ========================== */
 .main-header {
-    background: rgba(26, 26, 26, 0.98);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(10px);
     box-shadow: var(--shadow-md);
     position: sticky;
     top: 0;
     z-index: 1000;
-    border-bottom: 3px solid var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
 }
 
 .header-content {
@@ -90,7 +90,7 @@ h1, h2, h3, .logo-text, .card-title, .upload-title {
     font-weight: 700;
     color: var(--primary-color);
     transition: transform 0.3s ease;
-    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    text-shadow: none;
 }
 
 .logo-button:hover {
@@ -99,7 +99,7 @@ h1, h2, h3, .logo-text, .card-title, .upload-title {
 
 .logo-icon {
     font-size: 2rem;
-    filter: drop-shadow(0 2px 8px rgba(255, 107, 107, 0.6));
+    filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.3));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -135,7 +135,7 @@ h1, h2, h3, .logo-text, .card-title, .upload-title {
 
 .search-form:focus-within {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .search-input {
@@ -164,7 +164,7 @@ h1, h2, h3, .logo-text, .card-title, .upload-title {
     justify-content: center;
     transition: all 0.2s ease;
     color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-sm);
 }
 
 .search-button:hover {
@@ -184,7 +184,7 @@ h1, h2, h3, .logo-text, .card-title, .upload-title {
     justify-content: center;
     transition: all 0.3s ease;
     color: var(--text-primary);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-sm);
 }
 
 .icon-button:hover {
@@ -466,7 +466,7 @@ a.icon-button:focus {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
     padding: 1rem;
     transform: translateY(100%);
     transition: transform 0.3s ease;
@@ -551,9 +551,9 @@ a.icon-button:focus {
     transition: all 0.3s ease;
     width: 100%;
     margin-top: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    text-transform: none;
+    letter-spacing: 0.5px;
+    box-shadow: var(--shadow-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -583,10 +583,11 @@ a.icon-button:focus {
    Footer
 ========================== */
 .main-footer {
-    background: var(--dark-bg);
-    color: white;
+    background: var(--light-bg);
+    color: var(--text-primary);
     margin-top: 4rem;
     padding: 2rem;
+    border-top: 1px solid var(--border-color);
 }
 
 .footer-content {
@@ -605,7 +606,7 @@ a.icon-button:focus {
 }
 
 .footer-links a {
-    color: white;
+    color: var(--text-primary);
     text-decoration: none;
     transition: color 0.3s ease;
 }
@@ -655,7 +656,7 @@ a.icon-button:focus {
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 .error {
@@ -806,29 +807,25 @@ textarea {
     border-radius: var(--border-radius-sharp) !important;
 }
 
-/* Dark theme adjustments */
+/* Light theme adjustments */
 .card-title,
 .upload-title {
     color: var(--primary-color);
-    text-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+    text-shadow: none;
 }
 
-/* Graffiti text effect */
+/* Modern clean text effect */
 .logo-text {
-    font-family: 'Bungee', 'Creepster', 'Frijole', sans-serif;
-    text-shadow: 
-        2px 2px 0px var(--darker-bg),
-        4px 4px 0px rgba(255, 107, 107, 0.5);
+    font-family: 'Poppins', sans-serif;
+    text-shadow: none;
 }
 
-/* Button hover effects with glow */
+/* Button hover effects */
 .icon-button:hover,
 .search-button:hover,
 .see-more-btn:hover,
 .submit-button:hover {
-    box-shadow: 
-        0 4px 8px rgba(0, 0, 0, 0.5),
-        0 0 15px rgba(255, 107, 107, 0.4);
+    box-shadow: var(--shadow-lg);
 }
 
 /* Form focus states */
@@ -837,7 +834,5 @@ textarea {
 .form-textarea:focus,
 .search-input:focus {
     border-color: var(--primary-color);
-    box-shadow: 
-        0 0 0 3px rgba(255, 107, 107, 0.2),
-        0 0 10px rgba(255, 107, 107, 0.3);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }

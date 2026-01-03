@@ -15,7 +15,7 @@ java {
 }
 
 bootJar {
-	archiveFileName = "findbombs.jar"
+	archiveFileName = "urban-planning-greece.jar"
 }
 
 configurations {

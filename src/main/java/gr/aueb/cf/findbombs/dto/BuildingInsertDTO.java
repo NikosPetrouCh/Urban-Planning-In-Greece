@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Getter
 @Setter
-public class GraffitiPieceInsertDTO {
+public class BuildingInsertDTO {
     
     @NotBlank(message = "Title is required")
     private String title;
@@ -33,7 +33,7 @@ public class GraffitiPieceInsertDTO {
     @NotBlank(message = "Image URL is required")
     private String imageUrl;
     
-    private LocalDate graffitiDate;
+    private LocalDate constructionDate;
 }
 
 

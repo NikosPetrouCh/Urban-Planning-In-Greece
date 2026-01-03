@@ -14,8 +14,8 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "graffiti_styles")
-public class GraffitiStyle extends AbstractEntity {
+@Table(name = "building_styles")
+public class BuildingStyle extends AbstractEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,16 +30,16 @@ public class GraffitiStyle extends AbstractEntity {
     private String description;
 
     @OneToMany(mappedBy = "style", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<GraffitiPiece> graffitiPieces = new HashSet<>();
+    private Set<Building> buildings = new HashSet<>();
 
-    public void addGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.add(piece);
-        piece.setStyle(this);
+    public void addBuilding(Building building) {
+        buildings.add(building);
+        building.setStyle(this);
     }
 
-    public void removeGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.remove(piece);
-        piece.setStyle(null);
+    public void removeBuilding(Building building) {
+        buildings.remove(building);
+        building.setStyle(null);
     }
 }
 

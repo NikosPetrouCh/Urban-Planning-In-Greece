@@ -98,3 +98,4 @@ File saved to database with id=1, filename=photo.jpg, size=12345 bytes
 - Βεβαιώσου ότι το MySQL server τρέχει
 - Ελέγξτε το port (default: 3306)
 
+

@@ -30,7 +30,7 @@ public class Tag extends AbstractEntity {
     private String description;
 
     @ManyToMany(mappedBy = "tags")
-    private Set<GraffitiPiece> graffitiPieces = new HashSet<>();
+    private Set<Building> buildings = new HashSet<>();
 }
 
 

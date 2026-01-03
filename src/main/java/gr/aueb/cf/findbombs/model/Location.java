@@ -48,20 +48,20 @@ public class Location extends AbstractEntity {
     private AccessibilityLevel accessibilityLevel = AccessibilityLevel.PUBLIC;
 
     @OneToMany(mappedBy = "location", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<GraffitiPiece> graffitiPieces = new HashSet<>();
+    private Set<Building> buildings = new HashSet<>();
 
     public enum AccessibilityLevel {
         PUBLIC, PRIVATE, RESTRICTED
     }
 
-    public void addGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.add(piece);
-        piece.setLocation(this);
+    public void addBuilding(Building building) {
+        buildings.add(building);
+        building.setLocation(this);
     }
 
-    public void removeGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.remove(piece);
-        piece.setLocation(null);
+    public void removeBuilding(Building building) {
+        buildings.remove(building);
+        building.setLocation(null);
     }
 }
 

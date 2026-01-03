@@ -68,3 +68,4 @@ git push -u origin main
 Το password στο `application-dev.properties` είναι empty by default. 
 Οι χρήστες πρέπει να set-άρουν το `MYSQL_PASSWORD` environment variable.
 
+

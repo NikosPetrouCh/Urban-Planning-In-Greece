@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Getter
 @Setter
-public class GraffitiPieceReadOnlyDTO {
+public class BuildingReadOnlyDTO {
     private Long id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -24,7 +24,7 @@ public class GraffitiPieceReadOnlyDTO {
     private String artistName;
     private String styleName;
     private String imageUrl;
-    private LocalDate graffitiDate;
+    private LocalDate constructionDate;
     private BigDecimal rating;
     private Integer viewCount;
 }

@@ -1,17 +1,17 @@
 package gr.aueb.cf.findbombs.controller;
 
 import gr.aueb.cf.findbombs.core.exceptions.EntityInvalidArgumentException;
-import gr.aueb.cf.findbombs.dto.GraffitiPieceInsertDTO;
+import gr.aueb.cf.findbombs.dto.BuildingInsertDTO;
 import gr.aueb.cf.findbombs.model.Artist;
+import gr.aueb.cf.findbombs.model.BuildingStyle;
 import gr.aueb.cf.findbombs.model.City;
-import gr.aueb.cf.findbombs.model.GraffitiStyle;
 import gr.aueb.cf.findbombs.model.Location;
 import gr.aueb.cf.findbombs.repository.ArtistRepository;
+import gr.aueb.cf.findbombs.repository.BuildingStyleRepository;
 import gr.aueb.cf.findbombs.repository.CityRepository;
-import gr.aueb.cf.findbombs.repository.GraffitiStyleRepository;
 import gr.aueb.cf.findbombs.repository.LocationRepository;
 import gr.aueb.cf.findbombs.service.FileStorageService;
-import gr.aueb.cf.findbombs.service.IGraffitiPieceService;
+import gr.aueb.cf.findbombs.service.IBuildingService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -30,10 +30,10 @@ import java.util.List;
 @Slf4j
 public class UploadController {
 
-    private final IGraffitiPieceService graffitiPieceService;
+    private final IBuildingService buildingService;
     private final FileStorageService fileStorageService;
     private final CityRepository cityRepository;
-    private final GraffitiStyleRepository styleRepository;
+    private final BuildingStyleRepository styleRepository;
     private final LocationRepository locationRepository;
     private final ArtistRepository artistRepository;
 
@@ -41,7 +41,7 @@ public class UploadController {
     public String showUploadForm(Model model) {
         try {
             List<City> cities = cityRepository.findAll();
-            List<GraffitiStyle> styles = styleRepository.findAll();
+            List<BuildingStyle> styles = styleRepository.findAll();
             List<Location> locations = locationRepository.findAll();
             List<Artist> artists = artistRepository.findAll();
 
@@ -70,7 +70,7 @@ public class UploadController {
             @RequestParam("styleId") Long styleId,
             @RequestParam(value = "locationId", required = false) Long locationId,
             @RequestParam(value = "artistId", required = false) Long artistId,
-            @RequestParam(value = "graffitiDate", required = false) String graffitiDateStr,
+            @RequestParam(value = "constructionDate", required = false) String constructionDateStr,
             RedirectAttributes redirectAttributes) {
         
         try {
@@ -84,7 +84,7 @@ public class UploadController {
             Long fileId = fileStorageService.saveFile(file);
 
             // Create DTO with file ID as URL
-            GraffitiPieceInsertDTO dto = new GraffitiPieceInsertDTO();
+            BuildingInsertDTO dto = new BuildingInsertDTO();
             dto.setTitle(title);
             dto.setDescription(description);
             dto.setCityId(cityId);
@@ -93,18 +93,18 @@ public class UploadController {
             dto.setArtistId(artistId);
             dto.setImageUrl("/api/files/" + fileId);
             
-            if (graffitiDateStr != null && !graffitiDateStr.isEmpty()) {
+            if (constructionDateStr != null && !constructionDateStr.isEmpty()) {
                 try {
-                    dto.setGraffitiDate(LocalDate.parse(graffitiDateStr));
+                    dto.setConstructionDate(LocalDate.parse(constructionDateStr));
                 } catch (Exception e) {
-                    log.warn("Invalid date format: {}", graffitiDateStr);
+                    log.warn("Invalid date format: {}", constructionDateStr);
                 }
             }
 
-            // Save graffiti piece
-            graffitiPieceService.saveGraffitiPiece(dto);
+            // Save building
+            buildingService.saveBuilding(dto);
             
-            redirectAttributes.addFlashAttribute("success", "Graffiti uploaded successfully!");
+            redirectAttributes.addFlashAttribute("success", "Building uploaded successfully!");
             return "redirect:/gallery";
             
         } catch (EntityInvalidArgumentException e) {
@@ -116,11 +116,10 @@ public class UploadController {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
             return "redirect:/upload";
         } catch (Exception e) {
-            log.error("Error uploading graffiti", e);
-            redirectAttributes.addFlashAttribute("error", "Error uploading graffiti: " + e.getMessage());
+            log.error("Error uploading building", e);
+            redirectAttributes.addFlashAttribute("error", "Error uploading building: " + e.getMessage());
             return "redirect:/upload";
         }
     }
 }
-
 

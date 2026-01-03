@@ -93,3 +93,4 @@ spring.datasource.url=jdbc:mysql://localhost:YOUR_PORT/findbombsdb...
 spring.datasource.url=jdbc:mysql://localhost:3306/findbombsdb?connectTimeout=5000&socketTimeout=5000
 ```
 
+

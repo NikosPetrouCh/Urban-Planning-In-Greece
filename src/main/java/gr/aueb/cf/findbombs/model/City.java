@@ -36,16 +36,16 @@ public class City extends AbstractEntity {
     private Integer zoomLevel = 12;
 
     @OneToMany(mappedBy = "city", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<GraffitiPiece> graffitiPieces = new HashSet<>();
+    private Set<Building> buildings = new HashSet<>();
 
-    public void addGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.add(piece);
-        piece.setCity(this);
+    public void addBuilding(Building building) {
+        buildings.add(building);
+        building.setCity(this);
     }
 
-    public void removeGraffitiPiece(GraffitiPiece piece) {
-        graffitiPieces.remove(piece);
-        piece.setCity(null);
+    public void removeBuilding(Building building) {
+        buildings.remove(building);
+        building.setCity(null);
     }
 }
 

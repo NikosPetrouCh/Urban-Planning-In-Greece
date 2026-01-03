@@ -6,10 +6,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @SpringBootApplication
 @EnableJpaAuditing
-public class FindBombsApplication {
+public class UrbanPlanningInGreeceApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(FindBombsApplication.class, args);
+		SpringApplication.run(UrbanPlanningInGreeceApplication.class, args);
 	}
 
 }

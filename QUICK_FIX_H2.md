@@ -39,3 +39,4 @@ spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 
 H2 είναι για development/testing. Για production χρησιμοποίησε MySQL.
 
+
