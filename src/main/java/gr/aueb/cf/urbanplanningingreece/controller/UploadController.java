@@ -2,12 +2,12 @@ package gr.aueb.cf.urbanplanningingreece.controller;
 
 import gr.aueb.cf.urbanplanningingreece.core.exceptions.EntityInvalidArgumentException;
 import gr.aueb.cf.urbanplanningingreece.dto.BuildingInsertDTO;
-import gr.aueb.cf.urbanplanningingreece.model.Artist;
-import gr.aueb.cf.urbanplanningingreece.model.BuildingStyle;
+import gr.aueb.cf.urbanplanningingreece.model.Architect;
+import gr.aueb.cf.urbanplanningingreece.model.ArchitecturalStyle;
 import gr.aueb.cf.urbanplanningingreece.model.City;
 import gr.aueb.cf.urbanplanningingreece.model.Location;
-import gr.aueb.cf.urbanplanningingreece.repository.ArtistRepository;
-import gr.aueb.cf.urbanplanningingreece.repository.BuildingStyleRepository;
+import gr.aueb.cf.urbanplanningingreece.repository.ArchitectRepository;
+import gr.aueb.cf.urbanplanningingreece.repository.ArchitecturalStyleRepository;
 import gr.aueb.cf.urbanplanningingreece.repository.CityRepository;
 import gr.aueb.cf.urbanplanningingreece.repository.LocationRepository;
 import gr.aueb.cf.urbanplanningingreece.service.FileStorageService;
@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -33,30 +32,30 @@ public class UploadController {
     private final IBuildingService buildingService;
     private final FileStorageService fileStorageService;
     private final CityRepository cityRepository;
-    private final BuildingStyleRepository styleRepository;
+    private final ArchitecturalStyleRepository styleRepository;
     private final LocationRepository locationRepository;
-    private final ArtistRepository artistRepository;
+    private final ArchitectRepository architectRepository;
 
     @GetMapping("/upload")
     public String showUploadForm(Model model) {
         try {
             List<City> cities = cityRepository.findAll();
-            List<BuildingStyle> styles = styleRepository.findAll();
+            List<ArchitecturalStyle> styles = styleRepository.findAll();
             List<Location> locations = locationRepository.findAll();
-            List<Artist> artists = artistRepository.findAll();
+            List<Architect> architects = architectRepository.findAll();
 
             model.addAttribute("cities", cities != null ? cities : List.of());
             model.addAttribute("styles", styles != null ? styles : List.of());
             model.addAttribute("locations", locations != null ? locations : List.of());
-            model.addAttribute("artists", artists != null ? artists : List.of());
-            
+            model.addAttribute("architects", architects != null ? architects : List.of());
+
             return "upload";
         } catch (Exception e) {
             log.error("Error loading upload form", e);
             model.addAttribute("cities", List.of());
             model.addAttribute("styles", List.of());
             model.addAttribute("locations", List.of());
-            model.addAttribute("artists", List.of());
+            model.addAttribute("architects", List.of());
             return "upload";
         }
     }
@@ -67,46 +66,38 @@ public class UploadController {
             @RequestParam(value = "title", required = false) String title,
             @RequestParam(value = "description", required = false) String description,
             @RequestParam("cityId") Long cityId,
-            @RequestParam("styleId") Long styleId,
+            @RequestParam("architecturalStyleId") Long architecturalStyleId,
             @RequestParam(value = "locationId", required = false) Long locationId,
-            @RequestParam(value = "artistId", required = false) Long artistId,
-            @RequestParam(value = "constructionDate", required = false) String constructionDateStr,
+            @RequestParam(value = "architectId", required = false) Long architectId,
+            @RequestParam(value = "yearBuilt", required = false) Integer yearBuilt,
+            @RequestParam(value = "uploadedBy", required = false) String uploadedBy,
             RedirectAttributes redirectAttributes) {
-        
+
         try {
-            // Validate file
             if (file == null || file.isEmpty()) {
                 redirectAttributes.addFlashAttribute("error", "Please select an image file");
                 return "redirect:/upload";
             }
 
-            // Save file to database and get file ID
             Long fileId = fileStorageService.saveFile(file);
 
-            // Create DTO with file ID as URL
             BuildingInsertDTO dto = new BuildingInsertDTO();
             dto.setTitle(title);
             dto.setDescription(description);
             dto.setCityId(cityId);
-            dto.setStyleId(styleId);
+            dto.setArchitecturalStyleId(architecturalStyleId);
             dto.setLocationId(locationId);
-            dto.setArtistId(artistId);
+            dto.setArchitectId(architectId);
+            dto.setStoredFileId(fileId);
             dto.setImageUrl("/api/files/" + fileId);
-            
-            if (constructionDateStr != null && !constructionDateStr.isEmpty()) {
-                try {
-                    dto.setConstructionDate(LocalDate.parse(constructionDateStr));
-                } catch (Exception e) {
-                    log.warn("Invalid date format: {}", constructionDateStr);
-                }
-            }
+            dto.setYearBuilt(yearBuilt);
+            dto.setUploadedBy(uploadedBy);
 
-            // Save building
             buildingService.saveBuilding(dto);
-            
+
             redirectAttributes.addFlashAttribute("success", "Building uploaded successfully!");
             return "redirect:/gallery";
-            
+
         } catch (EntityInvalidArgumentException e) {
             log.error("Invalid data for upload", e);
             redirectAttributes.addFlashAttribute("error", "Invalid data: " + e.getMessage());
@@ -122,4 +113,3 @@ public class UploadController {
         }
     }
 }
-

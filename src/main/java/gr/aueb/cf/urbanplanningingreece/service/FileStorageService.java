@@ -61,6 +61,24 @@ public class FileStorageService {
     }
 
     /**
+     * Stores raw image bytes in the database (used for dummy/seed photos).
+     */
+    @Transactional
+    public StoredFile saveBytes(String originalFilename, String contentType, byte[] fileData) {
+        if (fileData == null || fileData.length == 0) {
+            throw new IllegalArgumentException("File data is empty");
+        }
+
+        StoredFile storedFile = new StoredFile();
+        storedFile.setOriginalFilename(originalFilename != null ? originalFilename : "image.png");
+        storedFile.setContentType(contentType != null ? contentType : "image/png");
+        storedFile.setFileSize((long) fileData.length);
+        storedFile.setFileData(fileData);
+        storedFile.setIsActive(true);
+        return storedFileRepository.save(storedFile);
+    }
+
+    /**
      * Gets file ID from URL path (for backward compatibility)
      * If path starts with /api/files/, extract the ID
      */

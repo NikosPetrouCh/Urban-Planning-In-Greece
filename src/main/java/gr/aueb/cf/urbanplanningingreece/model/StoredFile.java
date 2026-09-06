@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
@@ -30,8 +32,8 @@ public class StoredFile extends AbstractEntity {
     @Column(name = "file_size", nullable = false)
     private Long fileSize;
 
-    @Lob
-    @Column(name = "file_data", nullable = false, columnDefinition = "MEDIUMBLOB")
+    @JdbcTypeCode(SqlTypes.BLOB)
+    @Column(name = "file_data", nullable = false, length = 16_777_215)
     private byte[] fileData;
 
     @Column(name = "uploaded_at", nullable = false)

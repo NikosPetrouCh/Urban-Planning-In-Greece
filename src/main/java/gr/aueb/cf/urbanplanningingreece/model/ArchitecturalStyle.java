@@ -14,42 +14,31 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "artists")
-public class Artist extends AbstractEntity {
+@Table(name = "architectural_styles")
+public class ArchitecturalStyle extends AbstractEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "artist_id")
+    @Column(name = "architectural_style_id")
     private Long id;
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Column(name = "name", unique = true, nullable = false, length = 80)
     private String name;
 
-    @Column(name = "alias", length = 100)
-    private String alias;
-
     @Lob
-    @Column(name = "bio")
-    private String bio;
+    @Column(name = "description")
+    private String description;
 
-    @Column(name = "social_media", length = 2000)
-    private String socialMedia;
-
-    @Column(name = "is_anonymous")
-    private Boolean isAnonymous = false;
-
-    @OneToMany(mappedBy = "artist", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "architecturalStyle", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Building> buildings = new HashSet<>();
 
     public void addBuilding(Building building) {
         buildings.add(building);
-        building.setArtist(this);
+        building.setArchitecturalStyle(this);
     }
 
     public void removeBuilding(Building building) {
         buildings.remove(building);
-        building.setArtist(null);
+        building.setArchitecturalStyle(null);
     }
 }
-
-

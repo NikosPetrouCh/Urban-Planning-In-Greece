@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${building.title} + ' - UrbanPlanningInGreece'">Building</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <a th:href="@{/}" class="logo-button">
+                <span class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle;">
+                        <rect x="4" y="6" width="16" height="14" fill="currentColor"/>
+                        <rect x="6" y="9" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="10" y="9" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="14" y="9" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="6" y="13" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="10" y="13" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="14" y="13" width="2" height="2" fill="white" opacity="0.8"/>
+                        <rect x="8" y="17" width="4" height="3" fill="white" opacity="0.8"/>
+                        <path d="M12 2L14 6H10L12 2Z" fill="currentColor"/>
+                        <rect x="5" y="20" width="14" height="2" fill="currentColor" opacity="0.6"/>
+                    </svg>
+                </span>
+                <span class="logo-text">UrbanPlanningInGreece</span>
+            </a>
+            <div class='header-controls'>
+                <a th:href="@{/gallery}" class="icon-button" style="text-decoration: none; color: inherit;" title="Gallery">📸</a>
+                <a th:href="@{/}" class="icon-button" style="text-decoration: none; color: inherit;" title="Home">🏠</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="building-detail">
+            <button type="button"
+                    class="building-hero js-photo-open"
+                    th:if="${building.imageUrl != null}"
+                    th:attr="data-image=${building.imageUrl}, data-title=${building.title}">
+                <img th:src="${building.imageUrl}" th:alt="${building.title}">
+                <span class="building-hero-hint">Click to view full size</span>
+            </button>
+            <div th:if="${building.imageUrl == null}" class="building-hero building-hero-empty">🏛️</div>
+
+            <div class="building-detail-body">
+                <h1 th:text="${building.title}">Building</h1>
+                <p class="building-detail-description" th:if="${building.description != null}" th:text="${building.description}"></p>
+                <div class="building-detail-meta">
+                    <span th:text="${building.architecturalStyleName}"></span>
+                    <span th:if="${building.yearBuilt != null}" th:text="${building.yearBuilt}"></span>
+                    <span th:text="${building.cityName}"></span>
+                    <span th:if="${building.locationName != null}" th:text="${building.locationName}"></span>
+                    <span th:text="${building.architectName}"></span>
+                    <span th:if="${building.uploadedBy != null}" th:text="'by ' + ${building.uploadedBy}"></span>
+                    <span th:text="${building.photoCount} + ' photos'"></span>
+                </div>
+                <a th:if="${building.cityId != null}"
+                   class="see-more-btn"
+                   th:href="@{/city/{id}(id=${building.cityId})}"
+                   th:text="'All buildings in ' + ${building.cityName}">City</a>
+            </div>
+
+            <div class="building-photo-grid" th:if="${building.photoUrls != null and !building.photoUrls.isEmpty()}">
+                <button type="button"
+                        class="js-photo-open"
+                        th:each="photoUrl : ${building.photoUrls}"
+                        th:attr="data-image=${photoUrl}, data-title=${building.title}">
+                    <img th:src="${photoUrl}" th:alt="${building.title}">
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>&copy; 2024 UrbanPlanningInGreece - Discover Architecture</p>
+            <div class="footer-links">
+                <a th:href="@{/about}">About</a>
+                <a th:href="@{/contact}">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/eventhandlers.js}"></script>
+</body>
+</html>

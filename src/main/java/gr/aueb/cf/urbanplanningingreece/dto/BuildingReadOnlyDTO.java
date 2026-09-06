@@ -6,8 +6,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,12 +22,16 @@ public class BuildingReadOnlyDTO {
     private String description;
     private String cityName;
     private String locationName;
-    private String artistName;
-    private String styleName;
+    private String architectName;
+    private String architecturalStyleName;
     private String imageUrl;
-    private LocalDate constructionDate;
+    private List<String> photoUrls = new ArrayList<>();
+    private Long cityId;
+    private BigDecimal latitude;
+    private BigDecimal longitude;
+    private Integer yearBuilt;
+    private String uploadedBy;
+    private Integer photoCount;
     private BigDecimal rating;
     private Integer viewCount;
 }
-
-

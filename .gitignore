@@ -38,6 +38,10 @@ src/main/resources/static/images/uploads/*
 !src/main/resources/static/images/uploads/.gitkeep
 
 # Database files (H2)
+data/
 *.db
 *.mv.db
 *.trace.db
+
+# React frontend
+frontend/node_modules/

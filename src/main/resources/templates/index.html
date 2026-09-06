@@ -40,6 +40,9 @@
             </div>
         </div>
         <div class="dropdown-menu" id="dropdownMenu" style="display: none;">
+            <a th:href="@{/explore}" class="dropdown-item">
+                <span>⚛️</span> Explore (React)
+            </a>
             <a th:href="@{/upload}" class="dropdown-item">
                 <span>📤</span> Upload Building
             </a>
@@ -54,38 +57,24 @@
     </header>
 
     <main class="main-content">
-        <div class="hero-section" style="display: flex !important; width: 100%; margin-bottom: 3rem;">
-            <div id="map-container" class="map-card" style="display: block !important; max-width: 600px; width: 100%; background: #e0e7ef; padding: 1.5rem; border-radius: 24px;">
-                <div id="image-container" style="position: relative; width: 100%; min-height: 400px; background: #f0f0f0; border-radius: 16px;">
-                    <!-- Εικόνα χάρτη -->
-                    <img th:src="@{/images/your_image.png}" id="map-image" alt="Greece Map" style="width: 100%; height: auto; display: block; position: relative; z-index: 1;" onerror="console.error('Image failed to load'); this.style.display='none';">
-                    
-                    <!-- SVG Overlay με τα σημάδια - ΑΥΤΟ ΕΙΝΑΙ ΠΟΥ ΠΡΕΠΕΙ ΝΑ ΒΛΕΠΕΙΣ ΤΑ CIRCLES -->
-                    <svg width="100%" height="100%" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" class="map-overlay" style="position: absolute; top: 0; left: 0; z-index: 10; pointer-events: none;">
-                        <!-- DEBUG: Πρώτα βάζω hardcoded circles για να δούμε αν φαίνονται -->
-                        <!-- Κόκκινο circle - Θεσσαλονίκη (πάνω αριστερά) -->
-                        <circle id="area1" cx="210" cy="50" r="15" fill="#e74c3c" stroke="#c0392b" stroke-width="2" style="cursor: pointer; pointer-events: all;" onclick="if(typeof updateMapForCity === 'function' && typeof cities !== 'undefined' && cities[0]) { updateMapForCity(cities[0]); } else { console.error('Functions not loaded yet'); }" />
-                        <circle cx="210" cy="50" r="20" fill="#e74c3c" opacity="0.3" style="pointer-events: none;" />
-                        
-                        <!-- Πορτοκαλί circle - Αθήνα (μέση) -->
-                        <circle id="area2" cx="250" cy="220" r="15" fill="#f39c12" stroke="#e67e22" stroke-width="2" style="cursor: pointer; pointer-events: all;" onclick="if(typeof updateMapForCity === 'function' && typeof cities !== 'undefined' && cities[1]) { updateMapForCity(cities[1]); } else { console.error('Functions not loaded yet'); }" />
-                        <circle cx="250" cy="220" r="20" fill="#f39c12" opacity="0.3" style="pointer-events: none;" />
-                        
-                        <!-- Μπλε circle - Ηράκλειο (κάτω δεξιά) -->
-                        <circle id="area3" cx="320" cy="390" r="15" fill="#3498db" stroke="#2980b9" stroke-width="2" style="cursor: pointer; pointer-events: all;" onclick="if(typeof updateMapForCity === 'function' && typeof cities !== 'undefined' && cities[2]) { updateMapForCity(cities[2]); } else { console.error('Functions not loaded yet'); }" />
-                        <circle cx="320" cy="390" r="20" fill="#3498db" opacity="0.3" style="pointer-events: none;" />
-                        
-                        <!-- Thymeleaf circles (αν υπάρχουν cities) - Προσωρινά απενεργοποιημένα -->
-                        <!--
-                        <a th:each="city, iterStat : ${cities}" th:href="@{/city/{id}(id=${city.id})}" class="city-marker" style="pointer-events: all;">
-                            <circle class="city-dot" style="cursor: pointer; pointer-events: all; stroke: white; stroke-width: 2;" />
-                        </a>
-                        -->
-                    </svg>
+        <div class="hero-section">
+            <div id="map-container" class="map-card">
+                <div class="map-card-header">
+                    <h2>Explore buildings on the map</h2>
+                    <p>City markers and photos come from the database. Click a city to zoom in and see its buildings.
+                        <a th:href="@{/explore}">Open the React explorer →</a>
+                    </p>
                 </div>
-                <div class="map-label" style="text-align: center; margin-top: 1rem;">
-                    <p style="color: #64748b; font-size: 1rem;">Click on the cities to explore buildings</p>
-                    <p style="color: #94a3b8; font-size: 0.875rem; margin-top: 0.5rem;">Cities found: <span th:text="${#lists.size(cities)}">0</span></p>
+                <div id="explore-map" aria-label="Interactive map of buildings in Greece"></div>
+                <div class="city-chip-row" th:if="${cities != null and !cities.isEmpty()}">
+                    <button type="button"
+                            class="city-chip"
+                            th:each="city : ${cities}"
+                            th:data-city-id="${city.id}"
+                            th:text="${city.name}">City</button>
+                </div>
+                <div id="map-photo-strip" class="map-photo-strip">
+                    <p class="map-hint">Loading cities from the database…</p>
                 </div>
             </div>
         </div>
@@ -98,14 +87,24 @@
                 </div>
                 <div id="uploadsPreview" class="preview-content">
                     <div th:if="${recentBuildings != null and !recentBuildings.isEmpty()}" class="gallery-grid">
-                        <div th:each="building : ${recentBuildings}" class="piece-card">
+                        <a th:each="building : ${recentBuildings}"
+                           class="piece-card js-photo-open"
+                           th:href="@{/building/{id}(id=${building.id})}"
+                           th:attr="data-image=${building.imageUrl}, data-title=${building.title}">
                             <div class="piece-image-wrapper">
-                                <img th:src="${building.imageUrl}" th:alt="${building.title}" class="piece-image">
+                                <img th:if="${building.imageUrl != null}" th:src="${building.imageUrl}" th:alt="${building.title}" class="piece-image">
                                 <div class="piece-overlay">
                                     <span class="piece-title" th:text="${building.title}"></span>
+                                    <div class="building-meta">
+                                        <span th:text="${building.architecturalStyleName}"></span>
+                                        <span th:if="${building.yearBuilt != null}" th:text="${building.yearBuilt}"></span>
+                                        <span th:text="${building.cityName}"></span>
+                                        <span th:text="${building.architectName}"></span>
+                                        <span th:text="${building.photoCount} + ' photos'"></span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                     <div th:if="${recentBuildings == null or recentBuildings.isEmpty()}" class="empty-state">
                         <p>No recent uploads yet. Check back soon!</p>
@@ -144,9 +143,6 @@
                 </div>
             </div>
         </section>
-        
-        <!-- Interactive Leaflet Map (hidden by default) -->
-        <div id="map" style="display: none; height: 500px; width: 100%; margin: 20px 0; border-radius: 8px; z-index: 1000;"></div>
     </main>
     
     <footer class="main-footer">

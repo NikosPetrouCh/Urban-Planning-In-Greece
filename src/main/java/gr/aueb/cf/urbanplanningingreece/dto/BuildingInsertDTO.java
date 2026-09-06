@@ -7,32 +7,32 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.time.LocalDate;
-
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
 public class BuildingInsertDTO {
-    
+
     private String title;
-    
+
     private String description;
-    
-    @NotNull(message = "City ID is required")
+
+    @NotNull(message = "City is required")
     private Long cityId;
-    
+
     private Long locationId;
-    
-    private Long artistId;
-    
-    @NotNull(message = "Style ID is required")
-    private Long styleId;
-    
+
+    private Long architectId;
+
+    @NotNull(message = "Architectural style is required")
+    private Long architecturalStyleId;
+
     @NotBlank(message = "Image URL is required")
     private String imageUrl;
-    
-    private LocalDate constructionDate;
+
+    private Long storedFileId;
+
+    private Integer yearBuilt;
+
+    private String uploadedBy;
 }
-
-

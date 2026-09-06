@@ -14,7 +14,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/gallery", "/city/**", "/search", "/upload", "/about", "/contact", "/api/files/**", "/css/**", "/js/**", "/images/**").permitAll()
+                .requestMatchers("/", "/explore", "/gallery", "/building/**", "/city/**", "/search", "/upload", "/about", "/contact", "/api/files/**", "/api/map/**", "/h2-console/**", "/css/**", "/js/**", "/images/**", "/react-explore/**").permitAll()
                 .anyRequest().permitAll()
             )
             .csrf(csrf -> csrf.disable())

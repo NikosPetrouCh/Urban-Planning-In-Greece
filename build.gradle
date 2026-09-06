@@ -10,7 +10,6 @@ version = '0.0.1-SNAPSHOT'
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
-		vendor = JvmVendorSpec.AMAZON
 	}
 }
 
@@ -53,13 +52,15 @@ tasks.named('test', Test) {
 	useJUnitPlatform()
 }
 
-// Task to copy assets to static resources
-task copyAssets(type: Copy) {
-	from 'assets/images'
-	into 'src/main/resources/static/images'
-	include '**/*.png', '**/*.jpg', '**/*.jpeg', '**/*.gif', '**/*.svg'
+def frontendDir = file('frontend')
+def npmCommand = System.getProperty('os.name').toLowerCase().contains('windows') ? 'npm.cmd' : 'npm'
+
+tasks.register('buildReact', Exec) {
+	group = 'build'
+	description = 'Build the React explorer into static/react-explore'
+	workingDir frontendDir
+	commandLine npmCommand, 'run', 'build'
+	onlyIf { frontendDir.exists() }
 }
 
-// Make processResources depend on copyAssets
-processResources.dependsOn copyAssets
 

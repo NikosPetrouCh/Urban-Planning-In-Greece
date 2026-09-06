@@ -9,9 +9,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -26,7 +25,7 @@ public class Building extends AbstractEntity {
     @Column(name = "building_id")
     private Long id;
 
-    @Column(name = "title", length = 200)
+    @Column(name = "building_name", length = 200)
     private String title;
 
     @Lob
@@ -42,21 +41,36 @@ public class Building extends AbstractEntity {
     private Location location;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "artist_id")
-    private Artist artist;
+    @JoinColumn(name = "architect_id")
+    private Architect architect;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "style_id", nullable = false)
-    private BuildingStyle style;
+    @JoinColumn(name = "architectural_style_id", nullable = false)
+    private ArchitecturalStyle architecturalStyle;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "stored_file_id")
+    private StoredFile storedFile;
+
+    @ManyToMany
+    @JoinTable(
+            name = "building_photos",
+            joinColumns = @JoinColumn(name = "building_id"),
+            inverseJoinColumns = @JoinColumn(name = "file_id")
+    )
+    private List<StoredFile> photos = new ArrayList<>();
 
     @Column(name = "image_url", length = 500)
     private String imageUrl;
 
-    @Column(name = "image_metadata", length = 2000)
-    private String imageMetadata;
+    @Column(name = "year_built")
+    private Integer yearBuilt;
 
-    @Column(name = "construction_date")
-    private LocalDate constructionDate;
+    @Column(name = "uploaded_by", length = 120)
+    private String uploadedBy;
+
+    @Column(name = "photo_count")
+    private Integer photoCount = 0;
 
     @Column(name = "is_active")
     private Boolean isActive = true;
@@ -69,13 +83,18 @@ public class Building extends AbstractEntity {
     @Column(name = "view_count")
     private Integer viewCount = 0;
 
-    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-        name = "building_tags",
-        joinColumns = @JoinColumn(name = "building_id"),
-        inverseJoinColumns = @JoinColumn(name = "tag_id")
-    )
-    private Set<Tag> tags = new HashSet<>();
+    public void addPhoto(StoredFile file) {
+        if (file == null) {
+            return;
+        }
+        if (photos == null) {
+            photos = new ArrayList<>();
+        }
+        photos.add(file);
+        if (storedFile == null) {
+            storedFile = file;
+            imageUrl = "/api/files/" + file.getId();
+        }
+        photoCount = photos.size();
+    }
 }
-
-

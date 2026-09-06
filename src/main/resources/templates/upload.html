@@ -278,9 +278,9 @@
                     </div>
                     
                     <div class="form-group">
-                        <label for="title" class="form-label">Title</label>
+                        <label for="title" class="form-label">Building name</label>
                         <input type="text" id="title" name="title" class="form-input" 
-                               placeholder="Enter building title (optional)" maxlength="200">
+                               placeholder="Enter the building name" maxlength="200">
                     </div>
                     
                     <div class="form-group">
@@ -301,9 +301,9 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="styleId" class="form-label required">Style</label>
-                            <select id="styleId" name="styleId" class="form-select" required>
-                                <option value="">Select a style</option>
+                            <label for="architecturalStyleId" class="form-label required">Architectural style</label>
+                            <select id="architecturalStyleId" name="architecturalStyleId" class="form-select" required>
+                                <option value="">Select an architectural style</option>
                                 <option th:each="style : ${styles}" 
                                         th:value="${style.id}" 
                                         th:text="${style.name}"></option>
@@ -327,12 +327,12 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="artistId" class="form-label">Artist</label>
-                            <select id="artistId" name="artistId" class="form-select">
-                                <option value="">Select an artist (optional)</option>
-                                <option th:each="artist : ${artists}" 
-                                        th:value="${artist.id}" 
-                                        th:text="${artist.name}"></option>
+                            <label for="architectId" class="form-label">Architect</label>
+                            <select id="architectId" name="architectId" class="form-select">
+                                <option value="">Select an architect (optional)</option>
+                                <option th:each="architect : ${architects}" 
+                                        th:value="${architect.id}" 
+                                        th:text="${architect.name}"></option>
                             </select>
                         </div>
                     </div>
@@ -342,9 +342,15 @@
                         <div id="locationMap"></div>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="constructionDate" class="form-label">Construction Date</label>
-                        <input type="date" id="constructionDate" name="constructionDate" class="form-input">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="yearBuilt" class="form-label">Year built</label>
+                            <input type="number" id="yearBuilt" name="yearBuilt" class="form-input" placeholder="e.g. 1903">
+                        </div>
+                        <div class="form-group">
+                            <label for="uploadedBy" class="form-label">Uploaded by</label>
+                            <input type="text" id="uploadedBy" name="uploadedBy" class="form-input" placeholder="Your name">
+                        </div>
                     </div>
                     
                     <button type="submit" class="submit-button">🚀 Upload Building</button>

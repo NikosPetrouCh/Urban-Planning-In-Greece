@@ -1,167 +1,216 @@
-// MAP
+// Interactive map fed by /api/map/cities (photos come from the database).
 
-// Initialize the map variable (will be initialized when DOM is ready)
 var map = null;
+var cities = [];
+var cityMarkers = [];
+var buildingMarkers = [];
+var selectedCityId = null;
 
-// Updated cities array, now including positions for each photo
-var cities = [
-    { name: "Thessaloniki", coords: [40.6401, 22.9444], zoom: 12, popup: "Welcome to Thessaloniki!", images: [
-        { coords: [40.6401, 22.9444], src: "/images/TImages/Timage1.jpg", alt: "Thessaloniki Image 1" },
-        { coords: [40.6450, 22.9400], src: "/images/TImages/Timage2.jpg", alt: "Thessaloniki Image 2" },
-        { coords: [40.6385, 22.9500], src: "/images/TImages/Timage3.jpg", alt: "Thessaloniki Image 3" }
-    ] },
-    { name: "Athens", coords: [37.9838, 23.7275], zoom: 12, popup: "Welcome to Athens!", images: [
-        { coords: [37.9838, 23.7275], src: "/images/Aimages/Aimage1.jpg", alt: "Athens Image 1" },
-        { coords: [37.9850, 23.7300], src: "/images/Aimages/Aimage2.jpg", alt: "Athens Image 2" },
-        { coords: [37.9815, 23.7250], src: "/images/Aimages/Aimage3.jpg", alt: "Athens Image 3" }
-    ] },
-    { name: "Iraklion", coords: [35.3387, 25.1442], zoom: 12, popup: "Welcome to Iraklion!", images: [
-        { coords: [35.3387, 25.1442], src: "/images/IImages/Iimage1.jpg", alt: "Iraklion Image 1" },
-        { coords: [35.3400, 25.1450], src: "/images/IImages/Iimage2.jpg", alt: "Iraklion Image 2" },
-        { coords: [35.3370, 25.1460], src: "/images/IImages/Iimage3.jpg", alt: "Iraklion Image 3" }
-    ] }
-];
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, function (char) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char];
+    });
+}
 
-// Function to update the map with city pins and display the corresponding image when clicked
-function updateMapForCity(city) {
-    console.log('updateMapForCity called with:', city);
-    const mapElement = document.getElementById('map');
-    const homepage = document.getElementById('homepage');
-    const mapContainer = document.getElementById('map-container');
-    
-    console.log('Elements found:', { mapElement, homepage, mapContainer });
-    
-    if (mapElement) {
-        mapElement.style.display = 'block';
-        mapElement.style.height = '500px';
-        mapElement.style.width = '100%';
-        console.log('Map element shown');
+function toLatLng(item) {
+    if (!item || item.latitude == null || item.longitude == null) {
+        return null;
     }
-    if (homepage) homepage.style.display = 'none';
-    if (mapContainer) mapContainer.style.display = 'none';
+    return [Number(item.latitude), Number(item.longitude)];
+}
 
-    // Ensure the map is visible and reset size
-    setTimeout(() => {
-        if (map) map.invalidateSize(); // Recalculate the map size after visibility change
-    }, 300);
+function clearBuildingMarkers() {
+    buildingMarkers.forEach(function (marker) {
+        map.removeLayer(marker);
+    });
+    buildingMarkers = [];
+}
 
-    // Clear existing markers and circles
-    if (map) {
-        map.eachLayer(function (layer) {
-            if (layer instanceof L.Marker || layer instanceof L.Circle) {
-                map.removeLayer(layer);
+function renderCityMarkers() {
+    cityMarkers.forEach(function (marker) {
+        map.removeLayer(marker);
+    });
+    cityMarkers = [];
+
+    cities.forEach(function (city) {
+        var coords = toLatLng(city);
+        if (!coords) {
+            return;
+        }
+
+        var cityIcon = L.icon({
+            iconUrl: '/images/map-pin.svg',
+            iconSize: [28, 38],
+            iconAnchor: [14, 38],
+            popupAnchor: [0, -32]
+        });
+
+        var marker = L.marker(coords, { icon: cityIcon }).addTo(map);
+        marker.bindPopup(
+            '<strong>' + escapeHtml(city.name) + '</strong><br>' +
+            (city.buildingCount || 0) + ' buildings'
+        );
+        marker.on('click', function () {
+            showCity(city.id);
+        });
+        cityMarkers.push(marker);
+    });
+}
+
+function findCity(cityId) {
+    return cities.find(function (city) {
+        return String(city.id) === String(cityId);
+    });
+}
+
+function showCity(cityId) {
+    var city = findCity(cityId);
+    if (!city || !map) {
+        return;
+    }
+
+    selectedCityId = city.id;
+    document.querySelectorAll('.city-chip').forEach(function (chip) {
+        chip.classList.toggle('is-active', String(chip.dataset.cityId) === String(city.id));
+    });
+
+    var cityCoords = toLatLng(city);
+    if (cityCoords) {
+        map.setView(cityCoords, city.zoomLevel || 13);
+    }
+
+    clearBuildingMarkers();
+
+    (city.buildings || []).forEach(function (building, index) {
+        var coords = toLatLng(building) || cityCoords;
+        if (!coords) {
+            return;
+        }
+
+        // Slight offset so buildings that share a point remain clickable.
+        var offset = 0.0012 * index;
+        var markerCoords = [coords[0] + offset * 0.15, coords[1] + offset];
+
+        var thumb = building.imageUrl
+            ? '<img src="' + escapeHtml(building.imageUrl) + '" alt="' + escapeHtml(building.title) + '" class="map-popup-image">'
+            : '';
+
+        var marker = L.marker(markerCoords, {
+            icon: L.divIcon({
+                className: 'building-thumb-marker',
+                html: building.imageUrl
+                    ? '<img src="' + escapeHtml(building.imageUrl) + '" alt="">'
+                    : '<span>🏛️</span>',
+                iconSize: [52, 52],
+                iconAnchor: [26, 26]
+            })
+        }).addTo(map);
+
+        marker.buildingId = building.id;
+        marker.bindPopup(
+            thumb +
+            '<div class="map-popup-title">' + escapeHtml(building.title) + '</div>' +
+            '<div class="map-popup-meta">' + escapeHtml([
+                building.architecturalStyleName,
+                building.yearBuilt,
+                building.architectName,
+                building.photoCount ? building.photoCount + ' photos' : '',
+                building.uploadedBy ? 'by ' + building.uploadedBy : ''
+            ].filter(Boolean).join(' · ')) + '</div>' +
+            '<a class="map-popup-link" href="/building/' + encodeURIComponent(building.id) + '">Open photo →</a>'
+        );
+        marker.on('click', function () {
+            highlightPhoto(building.id);
+        });
+        buildingMarkers.push(marker);
+    });
+
+    renderPhotoStrip(city);
+}
+
+function renderPhotoStrip(city) {
+    var strip = document.getElementById('map-photo-strip');
+    if (!strip) {
+        return;
+    }
+
+    strip.innerHTML = '';
+    var buildings = city.buildings || [];
+    if (!buildings.length) {
+        strip.innerHTML = '<p class="map-hint">No buildings in the database for this city yet.</p>';
+        return;
+    }
+
+    buildings.forEach(function (building) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'map-photo-card';
+        button.dataset.buildingId = building.id;
+        button.innerHTML =
+            (building.imageUrl
+                ? '<img src="' + escapeHtml(building.imageUrl) + '" alt="' + escapeHtml(building.title) + '">'
+                : '<div class="map-photo-fallback">🏛️</div>') +
+            '<span>' + escapeHtml(building.title) + '</span>';
+        button.addEventListener('click', function () {
+            highlightPhoto(building.id);
+            var marker = buildingMarkers.find(function (item) {
+                return String(item.buildingId) === String(building.id);
+            });
+            if (marker) {
+                marker.openPopup();
+                map.panTo(marker.getLatLng());
             }
         });
+        strip.appendChild(button);
+    });
+}
 
-        // Set the map view to the city's coordinates and zoom level
-        map.setView(city.coords, city.zoom);
+function highlightPhoto(buildingId) {
+    document.querySelectorAll('.map-photo-card').forEach(function (card) {
+        card.classList.toggle('is-active', String(card.dataset.buildingId) === String(buildingId));
+    });
+}
 
-        // Add the main city marker
-        L.marker(city.coords).addTo(map)
-            .bindPopup(city.popup)
-            .openPopup();
-
-        // Add markers for each image location for the selected city
-        city.images.forEach(function (imageData) {
-            var marker = L.marker(imageData.coords).addTo(map)
-                .bindPopup(`<img src="${imageData.src}" alt="${imageData.alt}" style="width: 100px; height: 100px;" />`)
-                .on('click', function() {
-                    showImageInSlider(imageData.src);
-                });
-        });
-
-        // Add circle for the city with a lighter blue color
-        L.circle(city.coords, {
-            color: '#ADD8E6', // Light blue color for the border
-            fillColor: '#87CEEB', // Lighter blue color for the fill (light sky blue)
-            fillOpacity: 0.5, // Adjust fill opacity as needed
-            radius: 3000 // Radius in meters
-        }).addTo(map);
+async function loadMapData() {
+    var strip = document.getElementById('map-photo-strip');
+    try {
+        var response = await fetch('/api/map/cities');
+        if (!response.ok) {
+            throw new Error('Could not load map data');
+        }
+        cities = await response.json();
+        renderCityMarkers();
+        if (strip) {
+            strip.innerHTML = '<p class="map-hint">Click a city on the map (or a city button) to see its photos from the database.</p>';
+        }
+    } catch (error) {
+        console.error(error);
+        if (strip) {
+            strip.innerHTML = '<p class="map-hint">Could not load cities from the database.</p>';
+        }
     }
 }
 
-// Function to show the selected image in the slider
-function showImageInSlider(imageSrc) {
-    const sliderContainer = document.querySelector(`#slider-container`);
-    if (sliderContainer) {
-        sliderContainer.innerHTML = ""; // Clear existing slider images
-        
-        // Create a new image element for the slider
-        const img = document.createElement("img");
-        img.src = imageSrc;
-        img.alt = "Selected Image";
-        img.className = "slider-image"; // Add the correct class for slider images
-        sliderContainer.appendChild(img);
+document.addEventListener('DOMContentLoaded', function () {
+    var mapElement = document.getElementById('explore-map');
+    if (!mapElement || typeof L === 'undefined') {
+        return;
     }
-}
 
-// Initialize everything when DOM is ready
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize the map
-    const mapElement = document.getElementById('map');
-    if (mapElement) {
-        // Initialize the map (default view over Greece)
-        map = L.map('map').setView([39.0742, 21.8243], 6);
+    map = L.map('explore-map').setView([39.0742, 21.8243], 6);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
 
-        // Add the tile layer (OpenStreetMap)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap contributors',
-        }).addTo(map);
-    }
-    
-    // Attach event listeners for areas (cities) - using SVG circles
-    const area1 = document.getElementById('area1');
-    const area2 = document.getElementById('area2');
-    const area3 = document.getElementById('area3');
-    
-    console.log('Map initialized, looking for circles:', { area1, area2, area3, map });
-    
-    if (area1) {
-        console.log('Adding click listener to area1 (Thessaloniki)');
-        area1.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            console.log('Area1 clicked!', map, cities[0]);
-            if (map) {
-                updateMapForCity(cities[0]); // Thessaloniki
-            } else {
-                console.error('Map not initialized!');
-            }
+    document.querySelectorAll('.city-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            showCity(chip.dataset.cityId);
         });
-    } else {
-        console.error('area1 not found!');
-    }
-    
-    if (area2) {
-        console.log('Adding click listener to area2 (Athens)');
-        area2.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            console.log('Area2 clicked!', map, cities[1]);
-            if (map) {
-                updateMapForCity(cities[1]); // Athens
-            } else {
-                console.error('Map not initialized!');
-            }
-        });
-    } else {
-        console.error('area2 not found!');
-    }
-    
-    if (area3) {
-        console.log('Adding click listener to area3 (Iraklion)');
-        area3.addEventListener('click', function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            console.log('Area3 clicked!', map, cities[2]);
-            if (map) {
-                updateMapForCity(cities[2]); // Iraklion
-            } else {
-                console.error('Map not initialized!');
-            }
-        });
-    } else {
-        console.error('area3 not found!');
-    }
+    });
+
+    loadMapData().then(function () {
+        setTimeout(function () {
+            map.invalidateSize();
+        }, 200);
+    });
 });
-

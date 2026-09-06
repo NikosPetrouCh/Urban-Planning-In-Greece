@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - UrbanPlanningInGreece</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/react-explore/explore.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <a th:href="@{/}" class="logo-button">
+                <span class="logo-text">UrbanPlanningInGreece</span>
+            </a>
+            <div class="header-controls">
+                <a th:href="@{/gallery}" class="icon-button" style="text-decoration: none; color: inherit;" title="Gallery">📸</a>
+                <a th:href="@{/}" class="icon-button" style="text-decoration: none; color: inherit;" title="Home">🏠</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="content-section">
+            <div class="content-preview card">
+                <div class="card-header">
+                    <h3 class="card-title">⚛️ Explore buildings</h3>
+                </div>
+                <div class="preview-content">
+                    <p class="map-hint">This page is a React app. Filters read architectural style, year built, architect, city, uploader and photo count from the database.</p>
+                    <div id="explore-root"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" th:src="@{/react-explore/explore.js}"></script>
+</body>
+</html>

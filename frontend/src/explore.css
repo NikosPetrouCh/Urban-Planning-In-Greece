@@ -1,0 +1,94 @@
+.react-explore {
+  width: 100%;
+}
+
+.react-toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  align-items: end;
+}
+
+.react-toolbar label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.react-toolbar select,
+.react-reset {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  background: #fff;
+}
+
+.react-reset {
+  font-weight: 700;
+  cursor: pointer;
+  height: 42px;
+}
+
+.react-reset:hover {
+  border-color: #4f46e5;
+  color: #4f46e5;
+}
+
+.react-count,
+.react-status {
+  color: #64748b;
+  margin: 0 0 1rem;
+}
+
+.react-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.react-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.react-card:hover {
+  border-color: #4f46e5;
+}
+
+.react-card img,
+.react-card-fallback {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  font-size: 2rem;
+}
+
+.react-card-body {
+  padding: 0.85rem;
+}
+
+.react-card-body h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.react-card-body p {
+  margin: 0.15rem 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}

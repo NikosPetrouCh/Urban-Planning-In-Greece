@@ -26,8 +26,9 @@ public class BuildingService implements IBuildingService {
     private final BuildingRepository buildingRepository;
     private final CityRepository cityRepository;
     private final LocationRepository locationRepository;
-    private final ArtistRepository artistRepository;
-    private final BuildingStyleRepository styleRepository;
+    private final ArchitectRepository architectRepository;
+    private final ArchitecturalStyleRepository styleRepository;
+    private final FileStorageService fileStorageService;
     private final Mapper mapper;
 
     @Override
@@ -37,12 +38,13 @@ public class BuildingService implements IBuildingService {
             City city = cityRepository.findById(dto.getCityId())
                     .orElseThrow(() -> new EntityInvalidArgumentException("City", "Invalid city id"));
 
-            BuildingStyle style = styleRepository.findById(dto.getStyleId())
-                    .orElseThrow(() -> new EntityInvalidArgumentException("Style", "Invalid style id"));
+            ArchitecturalStyle style = styleRepository.findById(dto.getArchitecturalStyleId())
+                    .orElseThrow(() -> new EntityInvalidArgumentException("ArchitecturalStyle", "Invalid architectural style id"));
 
             Building building = mapper.mapToBuildingEntity(dto);
             building.setCity(city);
-            building.setStyle(style);
+            building.setArchitecturalStyle(style);
+            attachStoredFile(building, dto);
 
             if (dto.getLocationId() != null) {
                 Location location = locationRepository.findById(dto.getLocationId())
@@ -50,10 +52,10 @@ public class BuildingService implements IBuildingService {
                 building.setLocation(location);
             }
 
-            if (dto.getArtistId() != null) {
-                Artist artist = artistRepository.findById(dto.getArtistId())
+            if (dto.getArchitectId() != null) {
+                Architect architect = architectRepository.findById(dto.getArchitectId())
                         .orElse(null);
-                building.setArtist(artist);
+                building.setArchitect(architect);
             }
 
             city.addBuilding(building);
@@ -97,7 +99,7 @@ public class BuildingService implements IBuildingService {
                     .collect(Collectors.toList());
         } catch (Exception e) {
             log.warn("Error getting recent buildings: {}", e.getMessage());
-            return List.of(); // Return empty list if error
+            return List.of();
         }
     }
 
@@ -106,11 +108,10 @@ public class BuildingService implements IBuildingService {
     public BuildingReadOnlyDTO getBuildingById(Long id) throws EntityNotFoundException {
         Building building = buildingRepository.findByIdAndIsActiveTrue(id)
                 .orElseThrow(() -> new EntityNotFoundException("Building", "Building with id " + id + " not found"));
-        
-        // Increment view count
+
         building.setViewCount(building.getViewCount() + 1);
         buildingRepository.save(building);
-        
+
         return mapper.mapToBuildingReadOnlyDTO(building);
     }
 
@@ -121,5 +122,18 @@ public class BuildingService implements IBuildingService {
         Page<Building> buildingsPage = buildingRepository.searchByQuery(query, pageable);
         return buildingsPage.map(mapper::mapToBuildingReadOnlyDTO);
     }
-}
 
+    private void attachStoredFile(Building building, BuildingInsertDTO dto) {
+        Long fileId = dto.getStoredFileId();
+        if (fileId == null) {
+            fileId = fileStorageService.getFileIdFromPath(dto.getImageUrl());
+        }
+        if (fileId == null) {
+            return;
+        }
+        StoredFile storedFile = fileStorageService.getFile(fileId);
+        if (storedFile != null) {
+            building.addPhoto(storedFile);
+        }
+    }
+}

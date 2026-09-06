@@ -46,18 +46,25 @@
                 </div>
                 <div class="preview-content">
                     <div th:if="${buildingsPage != null and buildingsPage.hasContent()}" class="gallery-grid">
-                        <div th:each="building : ${buildingsPage.content}" class="piece-card">
+                        <a th:each="building : ${buildingsPage.content}"
+                           class="piece-card js-photo-open"
+                           th:href="@{/building/{id}(id=${building.id})}"
+                           th:attr="data-image=${building.imageUrl}, data-title=${building.title}">
                             <div class="piece-image-wrapper">
-                                <img th:src="${building.imageUrl}" th:alt="${building.title}" class="piece-image">
+                                <img th:if="${building.imageUrl != null}" th:src="${building.imageUrl}" th:alt="${building.title}" class="piece-image">
                                 <div class="piece-overlay">
                                     <span class="piece-title" th:text="${building.title}"></span>
-                                    <div th:if="${building.rating != null}" style="margin-top: 0.5rem;">
-                                        <span style="color: #fbbf24;">⭐</span>
-                                        <span style="color: white; margin-left: 0.25rem;" th:text="${building.rating}"></span>
+                                    <div class="building-meta">
+                                        <span th:text="${building.architecturalStyleName}"></span>
+                                        <span th:if="${building.yearBuilt != null}" th:text="${building.yearBuilt}"></span>
+                                        <span th:text="${building.cityName}"></span>
+                                        <span th:text="${building.architectName}"></span>
+                                        <span th:text="'by ' + ${building.uploadedBy}"></span>
+                                        <span th:text="${building.photoCount} + ' photos'"></span>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
                     <div th:if="${buildingsPage == null or !buildingsPage.hasContent()}" class="empty-state">
                         <div style="text-align: center; padding: 3rem;">

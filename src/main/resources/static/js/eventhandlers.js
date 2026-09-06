@@ -114,6 +114,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    setupPhotoLightbox();
+
     // Contact form validation
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
@@ -177,4 +179,67 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+function setupPhotoLightbox() {
+    const triggers = document.querySelectorAll('.js-photo-open');
+    if (!triggers.length) {
+        return;
+    }
+
+    const lightbox = document.createElement('div');
+    lightbox.className = 'photo-lightbox';
+    lightbox.setAttribute('hidden', '');
+    lightbox.innerHTML =
+        '<button type="button" class="photo-lightbox-close" aria-label="Close photo">&times;</button>' +
+        '<img class="photo-lightbox-image" alt="">' +
+        '<p class="photo-lightbox-caption"></p>';
+    document.body.appendChild(lightbox);
+
+    const image = lightbox.querySelector('.photo-lightbox-image');
+    const caption = lightbox.querySelector('.photo-lightbox-caption');
+    const closeButton = lightbox.querySelector('.photo-lightbox-close');
+
+    function closeLightbox() {
+        lightbox.setAttribute('hidden', '');
+        image.removeAttribute('src');
+        document.body.classList.remove('lightbox-open');
+    }
+
+    function openLightbox(src, title) {
+        if (!src) {
+            return;
+        }
+        image.src = src;
+        image.alt = title || 'Building photo';
+        caption.textContent = title || '';
+        lightbox.removeAttribute('hidden');
+        document.body.classList.add('lightbox-open');
+    }
+
+    triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+            const src = trigger.dataset.image || (trigger.querySelector('img') && trigger.querySelector('img').src);
+            if (!src) {
+                return;
+            }
+            event.preventDefault();
+            openLightbox(src, trigger.dataset.title);
+        });
+    });
+
+    closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !lightbox.hasAttribute('hidden')) {
+            closeLightbox();
+        }
+    });
+}
 

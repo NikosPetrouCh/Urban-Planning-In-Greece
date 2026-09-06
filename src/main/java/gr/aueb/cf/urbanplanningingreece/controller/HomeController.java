@@ -66,6 +66,28 @@ public class HomeController {
         }
     }
 
+    @GetMapping("/explore")
+    public String explore(Model model) {
+        try {
+            model.addAttribute("cities", cityRepository.findAll());
+        } catch (Exception e) {
+            model.addAttribute("cities", List.of());
+        }
+        return "explore";
+    }
+
+    @GetMapping("/building/{id}")
+    public String getBuilding(@PathVariable Long id, Model model) {
+        try {
+            model.addAttribute("building", buildingService.getBuildingById(id));
+            return "building";
+        } catch (EntityNotFoundException e) {
+            log.error("Building with id={} was not found.", id, e);
+            model.addAttribute("errorMessage", e.getMessage());
+            return "error";
+        }
+    }
+
     @GetMapping("/gallery")
     public String getGallery(
             @RequestParam(defaultValue = "0") int page,
