@@ -7,8 +7,8 @@
 // Function to show only the map and hide other sections
 function showSection(sectionId) {
     const sections = [
-        'homepage', 'contactSection', 'wallsAthens', 'wallsIraklion',  'map',
-        'wallsThessaloniki', 'aboutSection', 'uploadsPreview', 'eventsPreview', 'map-container'
+        'homepage', 'contactSection', 'buildingsAthens', 'buildingsIraklion',  'map',
+        'buildingsThessaloniki', 'aboutSection', 'uploadsPreview', 'eventsPreview', 'map-container'
     ];
 
     // Hide all sections except for the map
@@ -34,9 +34,9 @@ function showSection(sectionId) {
 }
 
 
-// Functionality of findBombsButton
+// Functionality of homeLogoButton
 
-document.getElementById('findBombsButton').addEventListener('click', () => {
+document.getElementById('homeLogoButton').addEventListener('click', () => {
     // Show homepage sections
     document.getElementById('homepage').style.display = 'block';
     document.getElementById('uploadsPreview').style.display = 'block';
@@ -55,7 +55,7 @@ document.getElementById('findBombsButton').addEventListener('click', () => {
 
     // Hide other sections
     const sectionsToHide = [
-        'contactSection', 'wallsAthens', 'wallsIraklion', 'wallsThessaloniki', 'aboutSection'
+        'contactSection', 'buildingsAthens', 'buildingsIraklion', 'buildingsThessaloniki', 'aboutSection'
     ];
     sectionsToHide.forEach(sectionId => {
         const section = document.getElementById(sectionId);
@@ -100,16 +100,16 @@ document.getElementById('contactLink').addEventListener('click', () => {
     showSection('contactSection');
 });
 
-document.getElementById('wallsAthensLink').addEventListener('click', () => {
-    showSection('wallsAthens');
+document.getElementById('buildingsAthensLink').addEventListener('click', () => {
+    showSection('buildingsAthens');
 });
 
-document.getElementById('wallsIrakleionLink').addEventListener('click', () => {
-    showSection('wallsIraklion');
+document.getElementById('buildingsIraklionLink').addEventListener('click', () => {
+    showSection('buildingsIraklion');
 });
 
-document.getElementById('wallsThessalonikiLink').addEventListener('click', () => {
-    showSection('wallsThessaloniki');
+document.getElementById('buildingsThessalonikiLink').addEventListener('click', () => {
+    showSection('buildingsThessaloniki');
 });
 
 document.getElementById('aboutLink').addEventListener('click', () => {

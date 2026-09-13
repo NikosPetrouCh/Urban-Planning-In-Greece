@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="'Search: ' + ${searchQuery}">Search Results - UrbanPlanningInGreece</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&family=Bungee&family=Creepster&family=Frijole&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="main-header">
@@ -47,13 +47,13 @@
                 <div class="preview-content">
                     <div th:if="${buildingsPage != null and buildingsPage.hasContent()}" class="gallery-grid">
                         <a th:each="building : ${buildingsPage.content}"
-                           class="piece-card js-photo-open"
+                           class="building-card js-photo-open"
                            th:href="@{/building/{id}(id=${building.id})}"
                            th:attr="data-image=${building.imageUrl}, data-title=${building.title}">
-                            <div class="piece-image-wrapper">
-                                <img th:if="${building.imageUrl != null}" th:src="${building.imageUrl}" th:alt="${building.title}" class="piece-image">
-                                <div class="piece-overlay">
-                                    <span class="piece-title" th:text="${building.title}"></span>
+                            <div class="building-image-wrapper">
+                                <img th:if="${building.imageUrl != null}" th:src="${building.imageUrl}" th:alt="${building.title}" class="building-image">
+                                <div class="building-overlay">
+                                    <span class="building-card-title" th:text="${building.title}"></span>
                                     <div class="building-meta">
                                         <span th:text="${building.architecturalStyleName}"></span>
                                         <span th:if="${building.yearBuilt != null}" th:text="${building.yearBuilt}"></span>

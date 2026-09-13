@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website</title>
+    <title>UrbanPlanningInGreece</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 </head>
 <body>
     <header>
-        <button class="logo-button" id="findBombsButton">FindBombs</button>
+        <button class="logo-button" id="homeLogoButton">UrbanPlanningInGreece</button>
         <div class='header-controls'>
             <input type="text" id="searchInput" placeholder="Search...">
             <button class="language-button" id="btn3">Language</button>
@@ -53,9 +53,9 @@
         <div class="dropdown-menu" id="dropdownMenu" style="display: none;">
             <a href="#" id="myaccountLink"> My acount</a>
             <a href="#" id="contactLink">Contact Us</a>
-            <a href="#" id="wallsAthensLink"> Walls of Athens</a>
-            <a href="#" id="wallsIrakleionLink"> Walls of Iraklio</a>
-            <a href="#" id="wallsThessalonikiLink"> Walls of thessaloniki</a>
+            <a href="#" id="buildingsAthensLink"> Buildings of Athens</a>
+            <a href="#" id="buildingsIraklionLink"> Buildings of Iraklion</a>
+            <a href="#" id="buildingsThessalonikiLink"> Buildings of Thessaloniki</a>
             <a href="#" id="aboutLink"> About us</a>
         </div>
 
@@ -84,28 +84,28 @@
             <p id="forMessage"></p>
         </section>
         <div class="slideshow">
-            <section class="slider-section" id="wallsAthens" style="display: none;">
-                <h2>Walls of Athens</h2>
+            <section class="slider-section" id="buildingsAthens" style="display: none;">
+                <h2>Buildings of Athens</h2>
                 <div class="slider-container">
                 </div>
-                <button class="slider-button" id="prevBtn-wallsAthens">Previous</button>
-                <button class="slider-button" id="nextBtn-wallsAthens">Next</button>
+                <button class="slider-button" id="prevBtn-buildingsAthens">Previous</button>
+                <button class="slider-button" id="nextBtn-buildingsAthens">Next</button>
             </section>
             
-            <section class="slider-section" id="wallsIraklion" style="display: none;">
-                <h2>Walls of Iraklion</h2>
+            <section class="slider-section" id="buildingsIraklion" style="display: none;">
+                <h2>Buildings of Iraklion</h2>
                 <div class="slider-container">
                 </div>
-                <button class="slider-button" id="prevBtn-wallsIraklion">Previous</button>
-                <button class="slider-button" id="nextBtn-wallsIraklion">Next</button>
+                <button class="slider-button" id="prevBtn-buildingsIraklion">Previous</button>
+                <button class="slider-button" id="nextBtn-buildingsIraklion">Next</button>
             </section>
             
-            <section class="slider-section" id="wallsThessaloniki" style="display: none;">
-                <h2>Walls of Thessaloniki</h2>
+            <section class="slider-section" id="buildingsThessaloniki" style="display: none;">
+                <h2>Buildings of Thessaloniki</h2>
                 <div class="slider-container">
                 </div>
-                <button class="slider-button" id="prevBtn-wallsThessaloniki">Previous</button>
-                <button class="slider-button" id="nextBtn-wallsThessaloniki">Next</button>
+                <button class="slider-button" id="prevBtn-buildingsThessaloniki">Previous</button>
+                <button class="slider-button" id="nextBtn-buildingsThessaloniki">Next</button>
             </section>
 
         <section class="about-section" id="aboutSection" style="display:none;">
@@ -122,7 +122,7 @@
     
     </main>
     <footer>
-        <p>&copy; 2024 My FindBombs</p>
+        <p>&copy; 2024 UrbanPlanningInGreece - Discover Architecture</p>
     </footer>
     <script src="script.js"></script>
     <script src="images.js"></script>

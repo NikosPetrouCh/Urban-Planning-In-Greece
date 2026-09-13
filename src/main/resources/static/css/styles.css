@@ -549,7 +549,7 @@ a.icon-button:focus {
     margin-bottom: 1.5rem;
 }
 
-.piece-card {
+.building-card {
     position: relative;
     border-radius: var(--border-radius-medium);
     overflow: hidden;
@@ -559,29 +559,29 @@ a.icon-button:focus {
     border: 2px solid var(--border-color);
 }
 
-.piece-card:hover {
+.building-card:hover {
     transform: scale(1.05);
 }
 
-.piece-image-wrapper {
+.building-image-wrapper {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
 }
 
-.piece-image {
+.building-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
 }
 
-.piece-card:hover .piece-image {
+.building-card:hover .building-image {
     transform: scale(1.1);
 }
 
-.piece-overlay {
+.building-overlay {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -592,11 +592,11 @@ a.icon-button:focus {
     transition: transform 0.3s ease;
 }
 
-.piece-card:hover .piece-overlay {
+.building-card:hover .building-overlay {
     transform: translateY(0);
 }
 
-.piece-title {
+.building-card-title {
     color: white;
     font-size: 0.9rem;
     font-weight: 500;
@@ -857,7 +857,7 @@ a.icon-button:focus {
     margin-bottom: 2rem;
 }
 
-.piece-item {
+.building-item {
     background: var(--light-bg);
     border-radius: var(--border-radius-medium);
     overflow: hidden;
@@ -866,7 +866,7 @@ a.icon-button:focus {
     border: 2px solid var(--border-color);
 }
 
-.piece-item:hover {
+.building-item:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
 }
@@ -945,7 +945,7 @@ textarea {
 
 /* Modern clean text effect */
 .logo-text {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Playfair Display', 'Poppins', serif;
     text-shadow: none;
 }
 
@@ -966,15 +966,15 @@ textarea {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-a.piece-card,
-a.piece-item {
+a.building-card,
+a.building-item {
     display: block;
     text-decoration: none;
     color: inherit;
 }
 
-.piece-card.js-photo-open,
-.piece-item.js-photo-open,
+.building-card.js-photo-open,
+.building-item.js-photo-open,
 .building-hero.js-photo-open,
 .building-photo-grid .js-photo-open {
     cursor: zoom-in;

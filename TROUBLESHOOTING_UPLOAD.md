@@ -33,7 +33,7 @@ Communications link failure
 
 Εκτέλεσε:
 ```sql
-USE findbombsdb;
+USE urbanplanningingreecedb;
 SHOW TABLES;
 ```
 
@@ -68,7 +68,7 @@ spring.datasource.password=το_πραγματικό_σου_password
 Μετά από αλλαγές στο properties:
 1. **Stop** την εφαρμογή
 2. **Start** ξανά
-3. Περίμενε να δεις: "Started FindBombsApplication"
+3. Περίμενε να δεις: "Started UrbanPlanningInGreeceApplication"
 
 ## Βήμα 7: Test Upload με Logs
 
@@ -84,7 +84,7 @@ File saved to database with id=1, filename=photo.jpg, size=12345 bytes
 
 ## Common Errors
 
-### Error: "Table 'findbombsdb.stored_files' doesn't exist"
+### Error: "Table 'urbanplanningingreecedb.stored_files' doesn't exist"
 **Solution**: 
 - Restart την εφαρμογή
 - Το Spring Boot θα δημιουργήσει το table με `ddl-auto=update`

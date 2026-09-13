@@ -24,7 +24,7 @@
 - **Frontend**: Thymeleaf, HTML5, CSS3, JavaScript
 - **Maps**: Leaflet.js
 - **Build Tool**: Gradle
-- **Fonts**: Google Fonts (Poppins, Bungee, Creepster, Frijole)
+- **Fonts**: Google Fonts (Poppins, Playfair Display, Roboto)
 
 ## Features
 
@@ -138,11 +138,10 @@ java -jar build/libs/urban-planning-greece.jar
 - `cities` - Πόλεις
 - `buildings` - Κτίρια
 - `stored_files` - Uploaded files (BLOB storage)
-- `artists` - Αρχιτέκτονες/Designers
-- `building_styles` - Στυλ κτιρίων (Ancient, Neoclassical, Modern, Futuristic)
+- `architects` - Αρχιτέκτονες
+- `architectural_styles` - Στυλ κτιρίων (Ancient, Neoclassical, Modern, Futuristic)
 - `locations` - Τοποθεσίες
-- `tags` - Tags
-- `building_tags` - Many-to-many relationship
+- `building_photos` - Many-to-many σχέση κτιρίων με φωτογραφίες
 
 ### Viewing Files in MySQL Workbench
 

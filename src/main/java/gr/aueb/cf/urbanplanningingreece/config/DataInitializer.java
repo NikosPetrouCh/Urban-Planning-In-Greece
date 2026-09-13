@@ -14,7 +14,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
@@ -35,7 +37,7 @@ public class DataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         try {
-            dropObsoleteGraffitiAndTagTables();
+            dropTablesOutsideArchitecturalCatalog();
             relaxLegacyBuildingColumns();
 
             boolean missingArchitectureData = buildingRepository.count() == 0
@@ -60,34 +62,67 @@ public class DataInitializer implements CommandLineRunner {
         }
     }
 
-    private void dropObsoleteGraffitiAndTagTables() {
+    private void dropTablesOutsideArchitecturalCatalog() {
+        Set<String> architecturalCatalogTables = Set.of(
+                "buildings",
+                "cities",
+                "locations",
+                "architects",
+                "architectural_styles",
+                "stored_files",
+                "building_photos"
+        );
+
         try {
+            List<String> existingTables = findCurrentSchemaTables();
             jdbcTemplate.execute("SET FOREIGN_KEY_CHECKS=0");
-            for (String table : new String[]{
-                    "piece_tags", "graffiti_pieces", "graffiti_styles",
-                    "building_tags", "tags", "artists", "building_styles"
-            }) {
-                jdbcTemplate.execute("DROP TABLE IF EXISTS `" + table + "`");
+            int removed = 0;
+            for (String table : existingTables) {
+                if (table == null || !table.matches("[A-Za-z0-9_]+")) {
+                    continue;
+                }
+                if (!architecturalCatalogTables.contains(table.toLowerCase(Locale.ROOT))) {
+                    jdbcTemplate.execute("DROP TABLE IF EXISTS `" + table + "`");
+                    removed++;
+                }
             }
             jdbcTemplate.execute("SET FOREIGN_KEY_CHECKS=1");
-            log.info("Dropped obsolete graffiti/tag tables if they existed");
+            if (removed > 0) {
+                log.info("Removed {} unused table(s) outside the architectural catalog", removed);
+            }
         } catch (Exception e) {
-            log.warn("Could not drop obsolete tables: {}", e.getMessage());
+            log.warn("Could not drop unused architectural-catalog tables: {}", e.getMessage());
+            try {
+                jdbcTemplate.execute("SET FOREIGN_KEY_CHECKS=1");
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private List<String> findCurrentSchemaTables() {
+        try {
+            return jdbcTemplate.queryForList(
+                    "SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_type = 'BASE TABLE'",
+                    String.class);
+        } catch (Exception ignored) {
+            return jdbcTemplate.queryForList(
+                    "SELECT table_name FROM information_schema.tables WHERE table_schema = 'PUBLIC' AND table_type = 'BASE TABLE'",
+                    String.class);
         }
     }
 
     private void relaxLegacyBuildingColumns() {
         try {
-            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `title` VARCHAR(200) NULL");
+            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `building_name` VARCHAR(200) NULL");
         } catch (Exception ignored) {
             // Column may already be nullable or already renamed.
         }
         try {
-            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `style_id` BIGINT NULL");
+            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `architectural_style_id` BIGINT NULL");
         } catch (Exception ignored) {
         }
         try {
-            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `artist_id` BIGINT NULL");
+            jdbcTemplate.execute("ALTER TABLE `buildings` MODIFY `architect_id` BIGINT NULL");
         } catch (Exception ignored) {
         }
     }

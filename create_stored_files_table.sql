@@ -1,7 +1,7 @@
 -- SQL Script to create stored_files table
 -- Run this in MySQL Workbench
 
-USE findbombsdb;
+USE urbanplanningingreecedb;
 
 CREATE TABLE IF NOT EXISTS `stored_files` (
     `file_id` BIGINT NOT NULL AUTO_INCREMENT,

@@ -10,7 +10,7 @@ document.getElementById('map-container').style.display = 'block';
 document.querySelector('.logo-button').addEventListener('click', () => {
     // Sections to hide
     const sections = [
-        'contactSection', 'wallsAthens', 'wallsIraklion', 'wallsThessaloniki',
+        'contactSection', 'buildingsAthens', 'buildingsIraklion', 'buildingsThessaloniki',
         'aboutSection', 'map-container', 'map', 'mainImage', 'uploadsPreview',
         'eventsPreview'
     ];

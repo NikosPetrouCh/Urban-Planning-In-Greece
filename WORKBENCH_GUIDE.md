@@ -14,8 +14,8 @@
 Στο MySQL Workbench, εκτέλεσε αυτό το query:
 
 ```sql
-CREATE DATABASE IF NOT EXISTS findbombsdb;
-USE findbombsdb;
+CREATE DATABASE IF NOT EXISTS urbanplanningingreecedb;
+USE urbanplanningingreecedb;
 ```
 
 ## Βήμα 3: Ρύθμισε το Password (αν χρειάζεται)
@@ -39,12 +39,12 @@ spring.datasource.password=το_password_σου
 
 1. Άνοιξε terminal στο project folder
 2. Τρέξε: `./gradlew bootRun` (ή από IDE)
-3. Περίμενε να ξεκινήσει (θα δεις "Started FindBombsApplication")
+3. Περίμενε να ξεκινήσει (θα δεις "Started UrbanPlanningInGreeceApplication")
 
 ## Βήμα 5: Δες το Table στο Workbench
 
-1. **Refresh** το schema στο Workbench (κάνε δεξί κλικ στο `findbombsdb` → Refresh All)
-2. **Επέκτεινε** το `findbombsdb` → `Tables`
+1. **Refresh** το schema στο Workbench (κάνε δεξί κλικ στο `urbanplanningingreecedb` → Refresh All)
+2. **Επέκτεινε** το `urbanplanningingreecedb` → `Tables`
 3. **Θα δεις** το table `stored_files` (αν έχει δημιουργηθεί)
 
 ## Βήμα 6: Κάνε Upload και Δες την Αλλαγή
@@ -66,7 +66,7 @@ spring.datasource.password=το_password_σου
 Εκτέλεσε αυτό το query:
 
 ```sql
-USE findbombsdb;
+USE urbanplanningingreecedb;
 
 SELECT 
     file_id,

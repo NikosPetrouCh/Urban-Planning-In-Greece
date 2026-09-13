@@ -12,11 +12,10 @@ document.addEventListener('DOMContentLoaded', function() {
     if (eventsPreview) eventsPreview.style.display = 'block';
     if (mapContainer) mapContainer.style.display = 'block';
 
-    const findBombsButton = document.getElementById('findBombsButton');
-    if (findBombsButton) {
-        findBombsButton.addEventListener('click', (e) => {
+    const homeLogoButton = document.getElementById('homeLogoButton');
+    if (homeLogoButton) {
+        homeLogoButton.addEventListener('click', (e) => {
             e.preventDefault();
-            // Navigation is handled by Thymeleaf links now
             window.location.href = '/';
         });
     }

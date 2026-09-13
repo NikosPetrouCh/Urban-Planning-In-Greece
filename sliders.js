@@ -4,9 +4,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Current slide indices for each section
     let currentSlides = {
-        wallsAthens: 0,
-        wallsIraklion: 0,
-        wallsThessaloniki: 0
+        buildingsAthens: 0,
+        buildingsIraklion: 0,
+        buildingsThessaloniki: 0
     };
 
     // Function to show the current slide for a specific section
@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Load the image data for each slider
-    loadSliderData("wallsAthens", imagesData.wallsAthens);
-    loadSliderData("wallsIraklion", imagesData.wallsIraklion);
-    loadSliderData("wallsThessaloniki", imagesData.wallsThessaloniki);
+    loadSliderData("buildingsAthens", imagesData.buildingsAthens);
+    loadSliderData("buildingsIraklion", imagesData.buildingsIraklion);
+    loadSliderData("buildingsThessaloniki", imagesData.buildingsThessaloniki);
 });

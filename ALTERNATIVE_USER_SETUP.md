@@ -6,13 +6,13 @@
 
 ```sql
 -- Δημιούργησε τη βάση
-CREATE DATABASE IF NOT EXISTS findbombsdb;
+CREATE DATABASE IF NOT EXISTS urbanplanningingreecedb;
 
 -- Δημιούργησε νέο user
-CREATE USER 'findbombs'@'%' IDENTIFIED BY 'findbombs123';
+CREATE USER 'user8'@'%' IDENTIFIED BY '12345';
 
 -- Δώσε privileges
-GRANT ALL PRIVILEGES ON findbombsdb.* TO 'findbombs'@'%';
+GRANT ALL PRIVILEGES ON urbanplanningingreecedb.* TO 'user8'@'%';
 
 -- Εφαρμογή αλλαγών
 FLUSH PRIVILEGES;
@@ -21,10 +21,8 @@ FLUSH PRIVILEGES;
 ## Άλλαξε το application-dev.properties:
 
 ```properties
-spring.datasource.username=findbombs
-spring.datasource.password=findbombs123
+spring.datasource.username=user8
+spring.datasource.password=12345
 ```
 
 ## Restart την εφαρμογή
-
-

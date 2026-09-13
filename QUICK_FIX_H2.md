@@ -9,13 +9,13 @@
 ```properties
 ## DB CONNECTION - Using H2 for quick start ##
 # For MySQL, uncomment these and comment H2 lines:
-# spring.datasource.url=jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:findbombsdb}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-# spring.datasource.username=${MYSQL_USER:root}
-# spring.datasource.password=${MYSQL_PASSWORD:}
+# spring.datasource.url=jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3307}/${MYSQL_DB:urbanplanningingreecedb}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+# spring.datasource.username=${MYSQL_USER:user8}
+# spring.datasource.password=${MYSQL_PASSWORD:12345}
 # spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 
-# H2 Database (in-memory for development)
-spring.datasource.url=jdbc:h2:file:~/findbombsdb;DB_CLOSE_DELAY=-1
+# H2 Database (file-based for development)
+spring.datasource.url=jdbc:h2:file:./data/urbanplanningingreecedb;MODE=MySQL;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
 spring.datasource.driverClassName=org.h2.Driver
 spring.datasource.username=sa
 spring.datasource.password=
@@ -33,10 +33,8 @@ spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 
 1. `http://localhost:8080/api/files/test` → Θα δουλεύει!
 2. `http://localhost:8080/h2-console` → Για να δεις τη βάση
-3. JDBC URL: `jdbc:h2:file:~/findbombsdb`
+3. JDBC URL: `jdbc:h2:file:./data/urbanplanningingreecedb`
 
 ## Σημείωση
 
 H2 είναι για development/testing. Για production χρησιμοποίησε MySQL.
-
-

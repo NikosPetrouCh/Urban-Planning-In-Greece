@@ -28,19 +28,17 @@ FLUSH PRIVILEGES;
 Στο Workbench, εκτέλεσε:
 
 ```sql
-CREATE DATABASE IF NOT EXISTS findbombsdb;
+CREATE DATABASE IF NOT EXISTS urbanplanningingreecedb;
 
-CREATE USER 'findbombs'@'%' IDENTIFIED BY 'findbombs123';
-GRANT ALL PRIVILEGES ON findbombsdb.* TO 'findbombs'@'%';
+CREATE USER 'user8'@'%' IDENTIFIED BY '12345';
+GRANT ALL PRIVILEGES ON urbanplanningingreecedb.* TO 'user8'@'%';
 FLUSH PRIVILEGES;
 ```
 
 Μετά άλλαξε το `application-dev.properties`:
-- Username: `findbombs`
-- Password: `findbombs123`
+- Username: `user8`
+- Password: `12345`
 
 ### Λύση 4: Χρήση H2 (Γρήγορη)
 
 Αν θέλεις να δοκιμάσεις γρήγορα, χρησιμοποίησε H2. Δες το `QUICK_FIX_H2.md`
-
-

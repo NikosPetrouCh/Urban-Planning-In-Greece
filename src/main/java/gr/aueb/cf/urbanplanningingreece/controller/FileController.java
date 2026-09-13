@@ -44,7 +44,7 @@ public class FileController {
                 } else if (errorMessage.contains("Access denied")) {
                     errorMsg.append("\n💡 Solution: Check username/password in application-dev.properties");
                 } else if (errorMessage.contains("Unknown database")) {
-                    errorMsg.append("\n💡 Solution: Create database: CREATE DATABASE findbombsdb;");
+                    errorMsg.append("\n💡 Solution: Create database: CREATE DATABASE urbanplanningingreecedb;");
                 } else if (errorMessage.contains("Table") && errorMessage.contains("doesn't exist")) {
                     errorMsg.append("\n💡 Solution: Restart the application - Spring Boot will create the table");
                 }

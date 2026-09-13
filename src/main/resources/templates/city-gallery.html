@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="'Buildings of ' + ${city.name}">City Gallery</title>
     <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@400;500;700&family=Bungee&family=Creepster&family=Frijole&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <header class="main-header">
@@ -39,13 +39,13 @@
             <h2 th:text="'🏛️ Buildings of ' + ${city.name}">City Gallery</h2>
             <div class="slider-container" th:if="${buildings != null and !buildings.isEmpty()}">
                 <a th:each="building : ${buildings}"
-                   class="piece-item js-photo-open"
+                   class="building-item js-photo-open"
                    th:href="@{/building/{id}(id=${building.id})}"
                    th:attr="data-image=${building.imageUrl}, data-title=${building.title}">
-                    <div class="piece-image-wrapper">
+                    <div class="building-image-wrapper">
                         <img th:if="${building.imageUrl != null}" th:src="${building.imageUrl}" th:alt="${building.title}" class="slider-image">
-                        <div class="piece-overlay">
-                            <h3 th:text="${building.title}" class="piece-title"></h3>
+                        <div class="building-overlay">
+                            <h3 th:text="${building.title}" class="building-card-title"></h3>
                             <p th:text="${building.description}" style="color: white; font-size: 0.9rem; margin-top: 0.5rem;"></p>
                             <div class="building-meta">
                                 <span th:text="${building.architecturalStyleName}"></span>

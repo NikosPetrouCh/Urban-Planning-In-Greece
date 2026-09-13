@@ -90,21 +90,21 @@ document.getElementById('area1').addEventListener('click', function () {
     updateMapForCity(cities[0]); // Thessaloniki
     // Ensure the container becomes a flexbox
     document.getElementById('map-slideshow-container').style.display = 'flex';
-    document.getElementById('wallsThessaloniki').style.display = 'block';
+    document.getElementById('buildingsThessaloniki').style.display = 'block';
 });
 
 document.getElementById('area2').addEventListener('click', function () {
     updateMapForCity(cities[1]); // Athens
     // Ensure the container becomes a flexbox
     document.getElementById('map-slideshow-container').style.display = 'flex';
-    document.getElementById('wallsAthens').style.display = 'block';
+    document.getElementById('buildingsAthens').style.display = 'block';
 });
 
 document.getElementById('area3').addEventListener('click', function () {
     updateMapForCity(cities[2]); // Iraklion
     // Ensure the container becomes a flexbox
     document.getElementById('map-slideshow-container').style.display = 'flex';
-    document.getElementById('wallsIraklion').style.display = 'block';
+    document.getElementById('buildingsIraklion').style.display = 'block';
 });
 
 

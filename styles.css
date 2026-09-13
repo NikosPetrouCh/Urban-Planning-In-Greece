@@ -286,9 +286,9 @@ button:hover {
 /* ==========================
    Slider Layout Styles
 ========================== */
-#wallsAthens .slider-container,
-#wallsIraklion .slider-container,
-#wallsThessaloniki .slider-container {
+#buildingsAthens .slider-container,
+#buildingsIraklion .slider-container,
+#buildingsThessaloniki .slider-container {
     display: flex;
     justify-content: center;
     align-items: center;

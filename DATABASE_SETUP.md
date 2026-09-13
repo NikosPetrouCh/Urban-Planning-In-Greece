@@ -42,11 +42,10 @@ mysql -u root -p -h localhost -P 3307 < create_urbanplanningdb.sql
 Με `spring.jpa.hibernate.ddl-auto=update`, το Hibernate θα δημιουργήσει αυτόματα τα tables:
 - `cities`
 - `buildings`
-- `building_styles`
+- `architectural_styles`
 - `locations`
-- `artists`
-- `tags`
-- `building_tags`
+- `architects`
+- `building_photos`
 - `stored_files`
 
 Δεν χρειάζεται manual creation των tables!
